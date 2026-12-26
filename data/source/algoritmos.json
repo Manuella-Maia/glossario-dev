@@ -4,7 +4,7 @@
     "termo": "Busca linear",
     "resumo": "Varredura sequencial elemento por elemento até encontrar o alvo",
     "tags": ["Busca", "Sequencial"],
-    "definicao": "Algoritmo de busca que percorre uma coleção do início ao fim, comparando cada item com o valor procurado até achá-lo ou esgotar os elementos. Não exige que os dados estejam ordenados e funciona em arrays ou listas encadeadas. No pior caso, visita todos os n elementos, resultando em tempo O(n).",
+    "definicao": "É um algoritmo que recebe uma lista e um elemento alvo. Percorre os elementos sequencialmente, um por um, até encontrar o valor procurado ou chegar ao final da lista.",
     "analogia": "Procurar uma chave dentro de um chaveiro sem etiqueta, testando chave por chave na fechadura.",
     "exemplo": "function buscaLinear(arr, alvo) {\n  for (let i = 0; i < arr.length; i++) {\n    if (arr[i] === alvo) return i;\n  }\n  return -1;\n}"
   },
@@ -13,7 +13,7 @@
     "termo": "Busca binária",
     "resumo": "Divisão ao meio repetida em coleções ordenadas",
     "tags": ["Busca", "Logarítmica"],
-    "definicao": "Algoritmo eficiente para estruturas ordenadas que compara o alvo com o elemento central e descarta metade do intervalo a cada passo. Exige acesso direto por índice, como em arrays. Sua complexidade de tempo é O(log n), tornando-a muito rápida em listas grandes.",
+    "definicao": "É um algoritmo que, dado a entrada de um array ordenado e um elemento alvo, reduz pela metade o intervalo de elementos que ainda precisam ser pesquisado sa cada etapa para encontrar o valor procurado ou retornar uma mensagem que o elemento não existe no array.",
     "analogia": "Abrir um dicionário no meio, ver se a palavra vem antes ou depois e repetir o corte na metade restante.",
     "exemplo": "function buscaBinaria(arr, alvo) {\n  let esq = 0, dir = arr.length - 1;\n  while (esq <= dir) {\n    const meio = Math.floor((esq + dir) / 2);\n    if (arr[meio] === alvo) return meio;\n    if (arr[meio] < alvo) esq = meio + 1; else dir = meio - 1;\n  }\n  return -1;\n}"
   },
@@ -31,9 +31,9 @@
     "termo": "Busca em profundidade (DFS)",
     "resumo": "Exploração de um caminho até o fim antes de recuar",
     "tags": ["Busca", "Grafos"],
-    "definicao": "Algoritmo de travessia que avança o máximo possível ao longo de cada ramificação antes de retroceder (backtracking) para testar outras rotas. Pode ser implementado com recursão ou com uma pilha explícita. É útil para detectar ciclos, ordenar dependências e analisar componentes conectados.",
-    "analogia": "Explorar um labirinto seguindo um corredor até o beco sem saída e voltando à última bifurcação.",
-    "exemplo": "function dfs(grafo, no, visitados = new Set()) {\n  if (visitados.has(no)) return;\n  visitados.add(no);\n  for (const vizinho of grafo[no] || []) dfs(grafo, vizinho, visitados);\n}"
+    "definicao": "É um algoritmo de busca e percurso que define uma estratégia de visitação de nós ou vértices em estruturas de dados como árvores e grafos. Seu funcionamento consiste em explorar um caminho o mais profundamente possível, visitando os nós sucessivos até encontrar um nó sem vizinhos ainda não visitados. Ao atingir esse limite, retorna aos nós anteriores para continuar explorando os caminhos restantes. Pode ser implementado utilizando recursão ou uma pilha.",
+    "analogia": "Explorar um labirinto seguindo um corredor até encontrar um beco sem saída e, então, voltar à última bifurcação para explorar os caminhos restantes.",
+    "exemplo": "preOrder(node: INode): string {\n    // * Percorrer raiz -> esquerda -> direita\n\n    if (node === null || node === undefined) {\n        // * Caso o nó seja nulo, não há elementos para visitar\n        // ! Encerra a chamada recursiva atual\n        return \"\";\n    }\n\n    let resultado = \"\";\n\n    // * Visita a raiz, registrando seu elemento\n    resultado += `${node.element}, `;\n\n    if (node.left) {\n        // * Explora a subárvore esquerda\n        // ! Avança recursivamente até o último nó disponível\n        resultado += this.preOrder(node.left);\n    }\n\n    if (node.right) {\n        // * Após retornar da esquerda, explora a subárvore direita\n        // ! Continua a exploração em profundidade\n        resultado += this.preOrder(node.right);\n    }\n\n    // * Retorna os elementos percorridos\n    return resultado;\n}"
   },
   {
     "id": "ordenacao",
@@ -49,7 +49,7 @@
     "termo": "Bubble sort",
     "resumo": "Ordenação por trocas sucessivas de pares vizinhos",
     "tags": ["Ordenação", "Didático"],
-    "definicao": "Algoritmo simples que percorre a lista repetidamente comparando elementos adjacentes e trocando-os quando estão fora de ordem. A cada passagem, o maior valor restante tende a borbulhar para o final. Tem complexidade quadrática O(n ao quadrado) no pior e caso médio, sendo usado sobretudo para fins didáticos.",
+    "definicao": "É um algoritmo de ordenação que compara dois elementos do vetor, por vez, e realiza a troca de posições até que todos os elementos estejam ordenados na lista.",
     "analogia": "Em uma fila fora de altura, pedir para duplas vizinhas trocarem de lugar até ninguém precisar trocar.",
     "exemplo": "function bubbleSort(arr) {\n  const copia = [...arr];\n  for (let i = 0; i < copia.length; i++)\n    for (let j = 0; j < copia.length - 1 - i; j++)\n      if (copia[j] > copia[j + 1]) [copia[j], copia[j + 1]] = [copia[j + 1], copia[j]];\n  return copia;\n}"
   },
@@ -58,18 +58,24 @@
     "termo": "Merge sort",
     "resumo": "Ordenação estável por divisão e intercalação",
     "tags": ["Ordenação", "Dividir e conquistar"],
-    "definicao": "Algoritmo baseado em dividir e conquistar que quebra a coleção ao meio recursivamente e depois mescla as metades já ordenadas. Garante tempo O(n log n) mesmo no pior caso e mantém a ordem relativa de elementos iguais. Em troca, geralmente exige memória auxiliar proporcional ao tamanho da entrada.",
+    "definicao": "O algoritmo do mergeSort possui a lógica de ordenação de um array por meio da divisão do array pela metade, criando duas variáveis para armazenarem cada metade gerada, como o array com os elementos da esquerda e da direita, e percorrendo cada elemento dos dois arrays criados para comparar os seus valores e definir a ordem de inserção no array ordenado.",
     "analogia": "Separar dois baralhos já ordenados e intercalá-los pegando sempre a menor carta do topo de cada pilha.",
-    "exemplo": "function mergeSort(arr) {\n  if (arr.length <= 1) return arr;\n  const meio = Math.floor(arr.length / 2);\n  const esq = mergeSort(arr.slice(0, meio)), dir = mergeSort(arr.slice(meio));\n  return esq.length && dir.length ? [...esq, ...dir].sort((a, b) => a - b) : [...esq, ...dir];\n}"
+    "exemplo": "function mergeSort(arr) {\n  if (arr.length <= 1) return arr;\n  const meio = Math.floor(arr.length / 2);\n  const esq = mergeSort(arr.slice(0, meio)), dir = mergeSort(arr.slice(meio));\n  const res = [];\n  let i = 0, j = 0;\n  while (i < esq.length && j < dir.length) res.push(esq[i] <= dir[j] ? esq[i++] : dir[j++]);\n  return [...res, ...esq.slice(i), ...dir.slice(j)];\n}"
   },
   {
     "id": "quick-sort",
     "termo": "Quick sort",
     "resumo": "Ordenação rápida por particionamento em torno de pivô",
     "tags": ["Ordenação", "Dividir e conquistar"],
-    "definicao": "Algoritmo que escolhe um elemento pivô e particiona os demais entre menores e maiores que ele, ordenando cada parte recursivamente. Na prática costuma ser muito rápido e usar pouca memória extra. Escolhas ruins de pivô podem degradar o pior caso para O(n ao quadrado).",
+    "definicao": "É um algoritmo de ordenação que utiliza a estratégia de divisão e conquista. Ele escolhe um pivô e particiona os elementos em grupos menores e maiores, ordenando esses grupos recursivamente.",
     "analogia": "Separar uma turma por altura usando um aluno de referência: menores à esquerda e maiores à direita.",
     "exemplo": "function quickSort(arr) {\n  if (arr.length <= 1) return arr;\n  const pivo = arr[0], resto = arr.slice(1);\n  return [...quickSort(resto.filter((x) => x <= pivo)), pivo, ...quickSort(resto.filter((x) => x > pivo))];\n}"
+  },
+  {
+    "id": "selection-sort",
+    "termo": "Selection sort",
+    "tags": ["Ordenação"],
+    "definicao": "É um algoritmo que percorre um array selecionando o menor elemento da parte ainda não ordenada e o posiciona corretamente, realizando trocas a cada iteração."
   },
   {
     "id": "recursao",
@@ -88,6 +94,13 @@
     "definicao": "Cenário simples e direto de uma função recursiva cuja resposta é devolvida sem novas chamadas a si mesma. Ele impede loops infinitos e ancora a recomposição dos resultados na volta da pilha. Todo algoritmo recursivo correto exige pelo menos um caso base alcançável.",
     "analogia": "A linha de chegada de uma corrida de revezamento: quando o último corredor cruza, ninguém mais passa o bastão.",
     "exemplo": "function contagemRegressiva(n) {\n  if (n <= 0) return \"Fim\";\n  return contagemRegressiva(n - 1);\n}"
+  },
+  {
+    "id": "call-stack",
+    "termo": "Pilha de chamadas (Call Stack)",
+    "tags": ["Recursão", "Pilha"],
+    "definicao": "A pilha de chamadas (Call Stack) é um mecanismo de gerenciamento da execução de funções que segue o princípio LIFO (Last In, First Out), semelhante à estrutura de dados Pilha. Nela, a última chamada adicionada é a primeira a ser concluída, permitindo gerenciar funções recursivas e retomar suas execuções anteriores.",
+    "exemplo": "function contar(n) {\n  if (n === 0) return;    // caso base\n  console.log('entra', n);\n  contar(n - 1);          // empilha nova chamada\n  console.log('sai', n);  // retoma ao desempilhar\n}\n\ncontar(2); // entra 2, entra 1, sai 1, sai 2"
   },
   {
     "id": "complexidade-de-tempo",
@@ -111,7 +124,7 @@
     "termo": "O(1)",
     "resumo": "Custo constante, independente do tamanho da entrada",
     "tags": ["Complexidade", "Constante"],
-    "definicao": "Indica complexidade constante: o número de operações permanece praticamente igual mesmo se a entrada crescer de dez para milhões de itens. Exemplos incluem acessar um índice de array ou inserir no topo de uma pilha. É o padrão de referência para operações imediatas.",
+    "definicao": "A função não possui laços de repetição nem recursão. Ela apenas verifica se a lista está vazia e, caso contrário, acessa diretamente o primeiro elemento. Como o número de elementos da lista não influencia a quantidade de operações executadas, o acesso ocorre em tempo constante, resultando em complexidade O(1).",
     "analogia": "Abrir a primeira página de um livro: não importa se o livro tem 50 ou 1.000 páginas.",
     "exemplo": "function primeiroElemento(arr) {\n  return arr[0];\n}"
   },
@@ -120,7 +133,7 @@
     "termo": "O(n)",
     "resumo": "Custo linear, proporcional ao tamanho da entrada",
     "tags": ["Complexidade", "Linear"],
-    "definicao": "Indica complexidade linear: dobrar o tamanho da entrada tende a dobrar, em ordem de grandeza, o tempo ou espaço necessário. Ocorre tipicamente quando cada item precisa ser visitado uma vez. É comum em somatórios, cópias de arrays e buscas lineares.",
+    "definicao": "A complexidade desse algoritmo é O(n), dado que a função possui um laço de repetição que percorre cada elemento da lista. Logo, o número de elementos da lista influencia a quantidade de operações executadas, fazendo com que o algoritmo apresente crescimento linear, resultando em complexidade O(n).",
     "analogia": "Carimbar 100 ingressos leva cerca de dez vezes mais tempo que carimbar 10 ingressos no mesmo ritmo.",
     "exemplo": "function maiorValor(arr) {\n  let max = arr[0];\n  for (const x of arr) if (x > max) max = x;\n  return max;\n}"
   },
@@ -129,8 +142,32 @@
     "termo": "O(log n)",
     "resumo": "Custo logarítmico, reduzindo o problema por fator fixo",
     "tags": ["Complexidade", "Logarítmica"],
-    "definicao": "Indica complexidade logarítmica: o número de passos cresce muito devagar porque uma fração constante do problema é descartada a cada etapa. É típica de buscas binárias e árvores balanceadas. Mesmo entradas gigantes exigem poucas iterações.",
+    "definicao": "A complexidade desse algoritmo é O(log n) dado que a função possui um laço de repetição que, em cada interação ele reduz pela metade o conjunto de elementos que ainda precisam ser analizados de forma constante. Logo, o tempo de execusão cresce de forma logaritima em relação ao numero de entrada n.",
     "analogia": "Adivinhar um número de 1 a 1 milhão perguntando sempre se é maior ou menor que a metade restante.",
     "exemplo": "function passosMetade(n) {\n  let passos = 0;\n  while (n > 1) { n = Math.floor(n / 2); passos++; }\n  return passos;\n}"
+  },
+  {
+    "id": "o-n-log-n",
+    "termo": "O(n log n)",
+    "tags": ["Complexidade"],
+    "definicao": "Logo, esse algoritmo possui complexidade O(n log n), visto que o tamanho da lista é dividido pela metade a cada nível, resultando em log n níveis, e que cada elemento das duas metades geradas é percorrido para realizar a comparação."
+  },
+  {
+    "id": "o-n-2",
+    "termo": "O(n²)",
+    "tags": ["Complexidade"],
+    "definicao": "A função possui laços de repetição aninhados. Para cada elemento percorrido pelo primeiro laço, o segundo percorre os elementos restantes da lista. Com isso, o número de operações executadas cresce de acordo com o tamanho da entrada. Como existem dois laços aninhados, ambos com comportamento linear O(n), a complexidade total do algoritmo é quadrática, resultando em O(n²)."
+  },
+  {
+    "id": "o-n-3",
+    "termo": "O(n³)",
+    "tags": ["Complexidade"],
+    "definicao": "O algoritmo realiza o produto entre duas matrizes e retorna uma matriz com o resultado dessa multiplicação. Ele possui três laços de repetição aninhados. O primeiro percorre cada linha da matriz resultado, o segundo percorre cada coluna e o terceiro percorre os elementos da linha da matriz A e da coluna da matriz B para calcular cada posição da matriz resultado. Como os três laços executam aproximadamente n iterações no pior caso, a complexidade de tempo é O(n³)."
+  },
+  {
+    "id": "o-2-n",
+    "termo": "O(2ⁿ)",
+    "tags": ["Complexidade"],
+    "definicao": "A função possui uma estrutura condicional e duas chamadas recursivas. A primeira recebe n - 1 e a segunda n - 2, onde ambas possuem a mesma estrutura da função pricipal e apresentam o mesmo padrão de bifurcação das chamadas recursivas enquanto n for maior que 1. Desse modo, a quantidade de chamadas recursivas cresce exponencialmente em função de n e, por apresentar duas chamadas recursivas na sua estrutura, a complexidade de tempo cresce, aproximadamente, em função de 2ⁿ, o que resulta em O(2ⁿ)."
   }
 ]
