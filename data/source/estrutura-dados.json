@@ -2,114 +2,134 @@
   {
     "id": "estrutura-de-dados",
     "termo": "Estrutura de dados",
-    "resumo": "Formato organizado para armazenar e acessar informações na memória",
-    "tags": ["Conceitos", "Memória"],
-    "definicao": "Forma especializada de organizar, armazenar e manipular dados para que operações como busca, inserção e remoção sejam eficientes. Cada estrutura define compromissos distintos entre velocidade e consumo de memória. Escolher a adequada impacta diretamente o desempenho de algoritmos.",
-    "analogia": "A diferença entre guardar livros soltos no chão ou organizá-los por assunto em estantes numeradas.",
-    "exemplo": "const mapa = new Map();\nmap.set(\"id-1\", { nome: \"Ana\" });\nconsole.log(mapa.get(\"id-1\"));"
-  },
-  {
-    "id": "array",
-    "termo": "Array",
-    "resumo": "Coleção ordenada com acesso direto por índice numérico",
-    "tags": ["Listas", "Acesso direto"],
-    "definicao": "Estrutura que armazena elementos em sequência, permitindo leitura em tempo constante O(1) — tempo que não cresce com o tamanho da coleção — por meio de um índice inteiro. Inserções ou remoções no meio costumam exigir deslocamento de vizinhos. Em JavaScript, Array é dinâmico e pode conter valores de tipos variados.",
-    "analogia": "Uma fileira de caixas numeradas de 0 em diante: você abre a caixa 2 direto sem contar as outras.",
-    "exemplo": "const notas = [8, 9, 7];\nconsole.log(notas[0]);\nnotas.push(10);"
+    "tags": ["Conceitos"],
+    "definicao": "Estruturas de dados são formas de organizar e armazenar dados na memória de forma que possam ser acessados e manipulados de forma eficiente. A escolha da estrutura certa para cada problema impacta diretamente a performance da aplicação — tanto em tempo de execução quanto em uso de memória.",
+    "exemplo": "// a mesma informação, organizada de duas formas\nconst lista = ['Ana', 'Bia'];          // por posição\nconst agenda = { Ana: 1111, Bia: 2222 }; // por nome\n\nconsole.log(lista[0]);   // Ana\nconsole.log(agenda.Bia); // 2222"
   },
   {
     "id": "lista",
     "termo": "Lista",
-    "resumo": "Sequência linear de elementos com ordem definida",
-    "tags": ["Listas", "Sequência"],
-    "definicao": "Abstração de coleção linear em que os itens mantêm ordem e suportam operações como inserir, remover, consultar e percorrer. Ela pode ser implementada sobre um array contíguo ou por nós encadeados. O custo de cada operação depende da implementação escolhida.",
-    "analogia": "Uma lista de compras em ordem: você pode ler de cima a baixo, riscar um item ou acrescentar outro ao final.",
-    "exemplo": "const tarefas = [\"estudar\", \"codar\"];\ntarefas.splice(1, 0, \"revisar\");\nconsole.log(tarefas);"
+    "tags": ["Listas"],
+    "definicao": "Estrutura de dados para armazenar dados de forma organizada. Existem dois grandes tipos: listas sequenciais (Arrays) e listas encadeadas.",
+    "exemplo": "const tarefas = ['estudar', 'praticar'];\ntarefas.push('revisar'); // adiciona no final\n\nfor (const tarefa of tarefas) {\n  console.log(tarefa);\n}"
+  },
+  {
+    "id": "array",
+    "termo": "Array",
+    "tags": ["Listas"],
+    "definicao": "Um array é uma lista ordenada de dados — cada valor é acessado na mesma ordem em que foi inserido (a menos que passe por uma função que altere essa ordem).",
+    "exemplo": "const frutas = ['uva', 'pera'];\n//             índice 0  índice 1\n\nconsole.log(frutas[1]); // pera (acesso direto)\nfrutas.unshift('kiwi'); // no início: empurra os outros"
   },
   {
     "id": "lista-encadeada",
     "termo": "Lista encadeada",
-    "resumo": "Nós conectados por referências em vez de memória contígua",
-    "tags": ["Listas", "Ponteiros"],
-    "definicao": "Estrutura linear formada por nós onde cada nó guarda um valor e uma referência (ponteiro) para o próximo nó. Inserir ou remover no início costuma ser O(1), mas acessar um índice arbitrário exige percorrer a cadeia. Isso evita realocar um bloco grande de memória ao crescer.",
-    "analogia": "Um trem de vagões ou uma caça ao tesouro: cada pista indica onde está o próximo envelope.",
-    "exemplo": "const no2 = { valor: 20, proximo: null };\nconst cabeca = { valor: 10, proximo: no2 };\nconsole.log(cabeca.proximo.valor);"
+    "tags": ["Listas"],
+    "definicao": "A lista encadeada resolve o problema do array quando você precisa adicionar ou remover um item sem deslocar todos os outros. Ela parte do princípio que os dados não estão juntos — eles podem estar em qualquer lugar da memória.",
+    "exemplo": "// cada nó guarda o valor e aponta para o próximo\nconst roberto = { element: 'Roberto', next: null };\nconst carlos = { element: 'Carlos', next: roberto };\n\n// inserir Ana entre os dois: só muda os ponteiros\nconst ana = { element: 'Ana', next: roberto };\ncarlos.next = ana;"
   },
   {
-    "id": "fila",
-    "termo": "Fila",
-    "resumo": "Estrutura em que o primeiro a entrar sai primeiro",
-    "tags": ["Filas e pilhas", "FIFO"],
-    "definicao": "Estrutura linear restrita onde novos elementos entram pelo fim (enfileirar) e saem pelo início (desenfileirar). É muito usada em processamento assíncrono, filas de impressão e controle de requisições. Em JavaScript, shift em arrays grandes pode ser custoso, então estruturas dedicadas costumam ser preferidas.",
-    "analogia": "A fila de um caixa de supermercado: quem chegou primeiro é atendido e liberado antes.",
-    "exemplo": "const fila = [\"job-1\", \"job-2\"];\nfila.push(\"job-3\");\nconst proximo = fila.shift();"
+    "id": "lista-duplamente-encadeada",
+    "termo": "Lista duplamente encadeada",
+    "tags": ["Listas"],
+    "definicao": "Parte do mesmo princípio da lista simplesmente encadeada, porém cada Nó possui três atributos: element — o valor armazenado, next — referência para o próximo nó, prev — referência para o nó anterior.",
+    "exemplo": "const a = { element: 'A', next: null, prev: null };\nconst b = { element: 'B', next: null, prev: null };\n\na.next = b; // ida\nb.prev = a; // volta\n\nconsole.log(b.prev.element); // A"
+  },
+  {
+    "id": "lista-circular",
+    "termo": "Lista circular",
+    "tags": ["Listas"],
+    "definicao": "A lista circular é uma variação da lista encadeada onde o último elemento (tail) aponta para o primeiro (head) em vez de apontar para null.",
+    "exemplo": "const head = { element: 'Ana', next: null };\nconst tail = { element: 'Bia', next: null };\n\nhead.next = tail;\ntail.next = head; // fecha o ciclo\n\nconsole.log(tail.next.element); // Ana"
+  },
+  {
+    "id": "lista-circular-duplamente-encadeada",
+    "termo": "Lista circular duplamente encadeada",
+    "tags": ["Listas"],
+    "definicao": "Combina os dois conceitos: cada nó tem next e prev, e head e tail se conectam — o prev do head aponta para o tail e o next do tail aponta para o head.",
+    "exemplo": "const head = { element: 'A' };\nconst tail = { element: 'B' };\n\nhead.next = tail;\ntail.prev = head;\ntail.next = head; // fim volta ao começo\nhead.prev = tail; // começo volta ao fim"
+  },
+  {
+    "id": "lista-ligada-ordenada",
+    "termo": "Lista ligada ordenada",
+    "tags": ["Listas"],
+    "definicao": "A lista ligada ordenada é uma variação da lista encadeada que mantém seus elementos ordenados. Ela não é uma estrutura diferente da lista encadeada, mas sim um conceito de ordenação aplicado sobre ela.",
+    "exemplo": "let head = { element: 10, next: { element: 30, next: null } };\n\n// inserir 20 na posição correta\nlet atual = head;\nwhile (atual.next && atual.next.element < 20) {\n  atual = atual.next;\n}\natual.next = { element: 20, next: atual.next };"
   },
   {
     "id": "pilha",
     "termo": "Pilha",
-    "resumo": "O último a entrar é o primeiro a sair",
-    "tags": ["Filas e pilhas", "LIFO"],
-    "definicao": "Estrutura de dados em que se insere e remove apenas pelo topo. Ela sustenta mecanismos como desfazer ações (undo), navegação de histórico e a call stack (pilha de chamadas) de funções. Operações de push e pop ocorrem em tempo constante.",
-    "analogia": "Uma pilha de pratos: você retira primeiro o que está em cima.",
-    "exemplo": "const pilha = [1, 2];\npilha.push(3);\npilha.pop();"
-  },
-  {
-    "id": "fifo",
-    "termo": "FIFO",
-    "resumo": "Política First-In, First-Out característica das filas",
-    "tags": ["Filas e pilhas", "Ordenação"],
-    "definicao": "Sigla em inglês para First-In, First-Out (primeiro a entrar, primeiro a sair), regra de atendimento de uma fila. Garante ordem cronológica justa entre eventos ou tarefas pendentes. É comum em buffers de rede e sistemas de mensageria.",
-    "analogia": "A ordem de chegada em um consultório sem encaixe: o primeiro paciente da manhã entra primeiro."
+    "tags": ["Filas e pilhas"],
+    "definicao": "A pilha é uma estrutura de dados de comportamento restrito — o último elemento a entrar é o primeiro a sair (LIFO). O que varia não é a estrutura em si, mas a implementação interna. Os métodos (push, pop, peek, isEmpty) são sempre os mesmos independente da implementação.",
+    "exemplo": "const pilha = [];\npilha.push('página 1');\npilha.push('página 2');\n\nconsole.log(pilha[pilha.length - 1]); // peek: página 2\npilha.pop();                          // voltar\nconsole.log(pilha.length === 0);      // isEmpty: false"
   },
   {
     "id": "lifo",
     "termo": "LIFO",
-    "resumo": "Política Last-In, First-Out característica das pilhas",
-    "tags": ["Filas e pilhas", "Ordenação"],
-    "definicao": "Sigla em inglês para Last-In, First-Out (último a entrar, primeiro a sair), princípio que rege as pilhas. Prioriza o item mais recente para reversão imediata ou processamento aninhado. Aparece em analisadores sintáticos e rastreamento de erros.",
-    "analogia": "Pegar uma camisa numa pilha dobrada: você puxa a última que foi colocada no topo."
+    "tags": ["Filas e pilhas"],
+    "definicao": "Estrutura LIFO — o último a entrar é o primeiro a sair. O que varia entre as implementações é a estrutura interna de armazenamento, não o comportamento.",
+    "exemplo": "const acoes = ['digitar', 'apagar'];\n\n// Ctrl+Z desfaz a última ação\nconsole.log(acoes.pop()); // apagar"
   },
   {
-    "id": "arvore",
-    "termo": "Árvore",
-    "resumo": "Estrutura hierárquica de nós ligados sem ciclos",
-    "tags": ["Árvores", "Hierarquia"],
-    "definicao": "Estrutura não linear composta por um nó raiz e subárvores de nós filhos, conectadas de modo que não existam ciclos fechados. Modela naturalmente relações pai-filho, como pastas de arquivos ou o DOM (árvore de elementos) de uma página. Operações de busca dependem da altura da árvore.",
-    "analogia": "Um organograma de empresa ou a árvore genealógica da família, partindo de uma origem comum."
+    "id": "fila",
+    "termo": "Fila",
+    "tags": ["Filas e pilhas"],
+    "definicao": "Fila é um tipo de estrutura de dados que utiliza o princípio FIFO - o primeiro a entrar é o primeiro a sair - como comportamento interno.",
+    "exemplo": "const fila = [];\nfila.push('Ana'); // entra no fim\nfila.push('Bia');\n\nconsole.log(fila.shift()); // sai do início: Ana"
   },
   {
-    "id": "arvore-binaria",
-    "termo": "Árvore binária",
-    "resumo": "Árvore em que cada nó tem no máximo dois filhos",
-    "tags": ["Árvores", "Busca"],
-    "definicao": "Tipo de árvore em que cada nó possui no máximo dois descendentes, convencionalmente chamados de filho esquerdo e filho direito. Variações balanceadas, como árvores de busca binária, reduzem buscas para tempo logarítmico. Servem de base para heaps (estruturas de prioridade) e índices.",
-    "analogia": "Um chaveamento de torneio com duas opções por rodada: avançar pela chave da esquerda ou da direita.",
-    "exemplo": "const no = {\n  valor: 10,\n  esq: { valor: 5, esq: null, dir: null },\n  dir: { valor: 15, esq: null, dir: null }\n};"
+    "id": "fifo",
+    "termo": "FIFO",
+    "tags": ["Filas e pilhas"],
+    "definicao": "Estrutura FIFO — o primeiro a entrar é o primeiro a sair.",
+    "exemplo": "const impressoes = ['doc1', 'doc2'];\n\n// o primeiro enviado é o primeiro impresso\nconsole.log(impressoes.shift()); // doc1"
+  },
+  {
+    "id": "deque",
+    "termo": "Deque",
+    "tags": ["Filas e pilhas"],
+    "definicao": "O Deque combina os princípios de FIFO e de LIFO (pilha) permitindo inserção e remoção nos dois extremos.",
+    "exemplo": "const deque = ['B'];\n\ndeque.unshift('A'); // addFront\ndeque.push('C');    // addBack\n\ndeque.shift();      // removeFront: A\ndeque.pop();        // removeBack: C"
   },
   {
     "id": "hashmap",
     "termo": "HashMap",
-    "resumo": "Tabela associativa de pares chave-valor com busca rápida",
-    "tags": ["HashMap", "Chave-valor"],
-    "definicao": "Estrutura que associa chaves a valores usando uma função hash para calcular diretamente o compartimento (bucket) de armazenamento. Em média, oferece inserção, consulta e remoção em tempo O(1). Em JavaScript, Map e objetos literais desempenham papéis semelhantes.",
-    "analogia": "Um guarda-volumes em que o número do seu ticket aponta direto para o armário certo, sem olhar um por um.",
-    "exemplo": "const cache = new Map();\ncache.set(\"user:42\", \"Lucas\");\nconsole.log(cache.get(\"user:42\"));"
+    "tags": ["HashMap"],
+    "definicao": "Estrutura de par chave-valor que usa uma função hash para transformar a chave em um índice. Colisões são tratadas com array de pares no mesmo índice.",
+    "exemplo": "const notas = new Map();\n\nnotas.set('Ana', 9);  // chave, valor\nnotas.set('Bia', 8);\n\nconsole.log(notas.get('Ana')); // 9"
   },
   {
     "id": "funcao-hash",
     "termo": "Função hash",
-    "resumo": "Algoritmo que converte uma chave em índice ou resumo fixo",
-    "tags": ["HashMap", "Indexação"],
-    "definicao": "Função determinística — sempre devolve a mesma saída para a mesma entrada — que transforma uma chave em um número inteiro de tamanho controlado. Em tabelas hash, esse valor é reduzido ao intervalo de posições disponíveis. Uma boa distribuição minimiza agrupamentos ineficientes.",
-    "analogia": "Uma regra de triagem no correio que olha o CEP e manda a carta direto para o galpão daquela região.",
-    "exemplo": "function hashSimples(chave, tamanho) {\n  let soma = 0;\n  for (const ch of chave) soma += ch.charCodeAt(0);\n  return soma % tamanho;\n}"
+    "tags": ["HashMap"],
+    "definicao": "Função que transforma uma chave em um número usado como índice. A mesma chave sempre gera o mesmo resultado.",
+    "exemplo": "function hash(chave) {\n  let soma = 0;\n  for (const letra of chave) {\n    soma += letra.charCodeAt(0);\n  }\n  return soma % 10; // índice de 0 a 9\n}"
   },
   {
     "id": "colisao",
     "termo": "Colisão",
-    "resumo": "Duas chaves diferentes gerando o mesmo índice no hash",
-    "tags": ["HashMap", "Tratamento"],
-    "definicao": "Situação em que duas chaves distintas produzem o mesmo endereço calculado pela função hash dentro de uma tabela. É inevitável pelo princípio da casa dos pombos quando há mais chaves possíveis que posições. Estruturas resolvem colisões por encadeamento (listas no balde) ou endereçamento aberto.",
-    "analogia": "Dois moradores de ruas diferentes caírem no mesmo código de entrega e o carteiro conferir o nome na porta."
+    "tags": ["HashMap"],
+    "definicao": "Acontece quando duas chaves diferentes geram o mesmo índice.",
+    "exemplo": "// 'ab' e 'ba' têm as mesmas letras, logo a mesma soma\n// as duas vão para o índice 5\nconst tabela = [];\ntabela[5] = [['ab', 1]];\ntabela[5].push(['ba', 2]); // guarda os dois pares"
+  },
+  {
+    "id": "arvore",
+    "termo": "Árvore",
+    "tags": ["Árvores"],
+    "definicao": "Estrutura hierárquica de nós, com um nó raiz e nós filhos.",
+    "exemplo": "const pasta = {\n  nome: 'projeto', // raiz\n  filhos: [\n    { nome: 'src', filhos: [] },\n    { nome: 'tests', filhos: [] }\n  ]\n};"
+  },
+  {
+    "id": "arvore-binaria",
+    "termo": "Árvore binária",
+    "tags": ["Árvores"],
+    "definicao": "Árvore em que cada nó tem no máximo dois filhos: o esquerdo e o direito.",
+    "exemplo": "const raiz = {\n  element: 'A',\n  left: { element: 'B', left: null, right: null },\n  right: { element: 'C', left: null, right: null }\n};"
+  },
+  {
+    "id": "arvore-binaria-de-busca",
+    "termo": "Árvore binária de busca (BST)",
+    "tags": ["Árvores"],
+    "definicao": "Estrutura hierárquica onde cada nó pode ter até dois filhos (esquerdo e direito). Elementos menores que o nó pai ficam à esquerda, maiores à direita — o que permite busca em O(log n) quando a árvore está balanceada.",
+    "exemplo": "function buscar(no, valor) {\n  if (no === null) return false;\n  if (valor === no.element) return true;\n  if (valor < no.element) return buscar(no.left, valor);\n  return buscar(no.right, valor);\n}"
   }
 ]
