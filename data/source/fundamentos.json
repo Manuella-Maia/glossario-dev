@@ -1,0 +1,142 @@
+[
+  {
+    "id": "algoritmo",
+    "termo": "Algoritmo",
+    "resumo": "Sequência finita de passos para resolver um problema",
+    "tags": ["Lógica", "Fundamentos"],
+    "definicao": "Sequência finita, ordenada e não ambígua de instruções usadas para resolver um problema ou processar dados. Em computação, ele independe de linguagem específica e define a estratégia de execução. Quanto melhor o algoritmo, menor tende a ser o consumo de tempo e memória.",
+    "analogia": "Uma receita de bolo: seguindo cada etapa na ordem certa, você chega ao resultado esperado.",
+    "exemplo": "function somarLista(numeros) {\n  let total = 0;\n  for (const n of numeros) total += n;\n  return total;\n}"
+  },
+  {
+    "id": "variavel",
+    "termo": "Variável",
+    "resumo": "Espaço nomeado na memória que armazena valores mutáveis",
+    "tags": ["Lógica", "Memória"],
+    "definicao": "Identificador associado a um endereço de memória que guarda um valor passível de alteração durante a execução do programa. Ela facilita a leitura do código e o reaproveitamento de dados intermediários. Em JavaScript, let e var declaram variáveis reatribuíveis.",
+    "analogia": "Uma caixa com etiqueta: o nome fica igual, mas o conteúdo lá dentro pode ser trocado.",
+    "exemplo": "let idade = 20;\nidade = 21;\nconsole.log(idade);"
+  },
+  {
+    "id": "constante",
+    "termo": "Constante",
+    "resumo": "Valor fixo associado a um nome após a inicialização",
+    "tags": ["Lógica", "Imutabilidade"],
+    "definicao": "Identificador cujo vínculo com um valor não pode ser reatribuído depois de definido. Isso reduz bugs causados por alterações acidentais em configurações ou regras fixas. Em JavaScript, const impede reatribuição, embora o conteúdo interno de objetos ou arrays ainda possa mudar.",
+    "analogia": "A data de nascimento gravada em um documento oficial: depois de registrada, não muda.",
+    "exemplo": "const TAXA_IVA = 0.18;\nconst limiteTentativas = 3;"
+  },
+  {
+    "id": "tipo-de-dado",
+    "termo": "Tipo de dado",
+    "resumo": "Classificação que define valores e operações possíveis",
+    "tags": ["Lógica", "Tipagem"],
+    "definicao": "Categoria que determina o formato de um valor na memória e quais operações são válidas sobre ele. Exemplos comuns incluem números, strings (cadeias de caracteres), booleanos, objetos e símbolos. A tipagem ajuda a prevenir erros de cálculo e inconsistências.",
+    "analogia": "Separar alimentos em potes próprios: açúcar no pote seco, leite na jarra e temperos no saleiro.",
+    "exemplo": "const nome = \"Ana\";\nconst ativo = true;\nconst nota = 9.5;"
+  },
+  {
+    "id": "estrutura-de-controle",
+    "termo": "Estrutura de controle",
+    "resumo": "Mecanismo que decide a ordem de execução do código",
+    "tags": ["Lógica", "Fluxo"],
+    "definicao": "Construção da linguagem que altera o fluxo sequencial padrão de instruções com base em testes ou repetições. Ela reúne estruturas condicionais, laços e desvios como return ou break. Sem ela, um programa executaria apenas linha a linha do início ao fim.",
+    "analogia": "A sinalização de uma rodovia com bifurcacoes, rotatórias e retornos que guiam os carros.",
+    "exemplo": "for (let i = 0; i < 3; i++) {\n  if (i === 1) continue;\n  console.log(i);\n}"
+  },
+  {
+    "id": "condicional",
+    "termo": "Condicional",
+    "resumo": "Desvio de execução conforme uma expressão booleana",
+    "tags": ["Lógica", "Decisão"],
+    "definicao": "Estrutura que avalia uma condição lógica — verdadeira ou falsa — para escolher qual bloco de código será executado. Em JavaScript, é representada por if, else if, else e switch. Permite que o sistema reaja a entradas diferentes e estados de erro.",
+    "analogia": "Decidir se leva guarda-chuva ao olhar para o céu: se estiver chovendo, abre; senão, segue sem ele.",
+    "exemplo": "const saldo = 120;\nif (saldo >= 100) {\n  console.log(\"Liberado\");\n} else {\n  console.log(\"Insuficiente\");\n}"
+  },
+  {
+    "id": "loop",
+    "termo": "Loop",
+    "resumo": "Repetição controlada de um bloco de instruções",
+    "tags": ["Lógica", "Repetição"],
+    "definicao": "Estrutura que executa um bloco de código várias vezes enquanto uma condição permanecer verdadeira ou ao percorrer uma coleção. Evita duplicação manual de comandos e lida com volumes variáveis de dados. Em JavaScript, inclui for, while, do while e for...of.",
+    "analogia": "Lavar uma pilha de pratos: você repete o mesmo processo até não sobrar nenhum sujo.",
+    "exemplo": "const itens = [\"a\", \"b\", \"c\"];\nfor (const item of itens) {\n  console.log(item);\n}"
+  },
+  {
+    "id": "funcao",
+    "termo": "Função",
+    "resumo": "Bloco reutilizável de código que encapsula uma tarefa",
+    "tags": ["Lógica", "Modularidade"],
+    "definicao": "Unidade nomeada ou anônima de código que agrupa instruções para realizar uma operação específica e pode retornar um valor. Promove reutilização, clareza e testes isolados. Em JavaScript, pode ser declarada com function ou como arrow function.",
+    "analogia": "Um liquidificador: você coloca os ingredientes, aperta o botão e recebe a vitamina pronta.",
+    "exemplo": "function calcularMedia(a, b) {\n  return (a + b) / 2;\n}\nconsole.log(calcularMedia(8, 6));"
+  },
+  {
+    "id": "parametro",
+    "termo": "Parâmetro",
+    "resumo": "Variável declarada na assinatura de uma função",
+    "tags": ["Lógica", "Funções"],
+    "definicao": "Nome local definido na declaração de uma função que atua como espaço reservado para receber dados de entrada. Ele existe no escopo (visibilidade) da função e orienta o tipo de informação esperado. Em JavaScript, parâmetros podem ter valores padrão.",
+    "analogia": "Os campos vazios de um formulário de inscrição, como nome e e-mail, antes de alguém preencher.",
+    "exemplo": "function saudar(nome = \"visitante\") {\n  return `Olá, ${nome}`;\n}"
+  },
+  {
+    "id": "argumento",
+    "termo": "Argumento",
+    "resumo": "Valor concreto enviado na chamada de uma função",
+    "tags": ["Lógica", "Funções"],
+    "definicao": "Valor real ou expressão passada para uma função no momento em que ela é invocada, preenchendo seus parâmetros. Pode ser um literal, uma variável ou o retorno de outra chamada. Em JavaScript, o objeto arguments ou rest parameters agrupam entradas extras.",
+    "analogia": "O texto que você digita dentro dos campos do formulário ao enviar o cadastro.",
+    "exemplo": "function dobrar(x) {\n  return x * 2;\n}\nconst resultado = dobrar(7);"
+  },
+  {
+    "id": "ide",
+    "termo": "IDE",
+    "resumo": "Ambiente integrado com editor, depurador e ferramentas",
+    "tags": ["Ferramentas", "Produtividade"],
+    "definicao": "Sigla para Integrated Development Environment (Ambiente de Desenvolvimento Integrado), reunindo editor de código, autocompletar, depurador e integração com build em um só lugar. Reduz a troca manual entre programas durante o desenvolvimento. Exemplos incluem VS Code com extensões, IntelliJ IDEA e WebStorm.",
+    "analogia": "Uma bancada de marceneiro completa, com régua, esquadro, serra e furadeira ao alcance da mão."
+  },
+  {
+    "id": "compilador",
+    "termo": "Compilador",
+    "resumo": "Tradutor que converte código-fonte em código executável",
+    "tags": ["Ferramentas", "Tradução"],
+    "definicao": "Programa que analisa o código-fonte inteiro de uma linguagem de alto nível, verifica erros sintáticos e de tipos e gera código de máquina ou bytecode. Essa tradução antecipada costuma acelerar a execução final. Em ecossistemas JavaScript, ferramentas como TypeScript (tsc) e Babel exercem papel semelhante de transpilação.",
+    "analogia": "Um tradutor que lê um livro inteiro em outro idioma e entrega a versão pronta antes de o público começar a ler."
+  },
+  {
+    "id": "paradigma-de-programacao",
+    "termo": "Paradigma de programação",
+    "resumo": "Estilo ou filosofia para estruturar e resolver códigos",
+    "tags": ["Paradigmas", "Arquitetura"],
+    "definicao": "Conjunto de princípios, conceitos e convenções que orientam como um programador modela estados, dados e fluxos de execução. Diferentes paradigmas enfatizam mutabilidade, composição ou encapsulamento. Linguagens multiparadigma, como JavaScript, permitem combinar abordagens no mesmo projeto.",
+    "analogia": "Estilos arquitetônicos — como clássico, minimalista ou modular — usados para projetar edifícios com finalidades distintas."
+  },
+  {
+    "id": "programacao-estruturada",
+    "termo": "Programação estruturada",
+    "resumo": "Organização do código em blocos, sequências e sub-rotinas",
+    "tags": ["Paradigmas", "Controle"],
+    "definicao": "Paradigma que organiza a lógica por meio de sequência, seleção (if/else), repetição (loops) e funções, evitando saltos arbitrários como goto. Facilita o raciocínio sobre início e fim de cada bloco. Serve de base para quase todas as linguagens modernas.",
+    "analogia": "Escrever um manual técnico dividido em capítulos e parágrafos numerados, em vez de setas pulando para páginas aleatórias."
+  },
+  {
+    "id": "programacao-orientada-a-objetos",
+    "termo": "Programação orientada a objetos",
+    "resumo": "Modelagem baseada em objetos com estado e comportamento",
+    "tags": ["Paradigmas", "POO"],
+    "definicao": "Paradigma que agrupa dados (atributos) e operações (métodos) em unidades chamadas objetos, geralmente instanciadas a partir de classes. Apoia-se em conceitos como encapsulamento, herança, polimorfismo e composição. É muito usada em sistemas corporativos e interfaces complexas.",
+    "analogia": "Organizar uma empresa em departamentos autônomos, cada um com seus próprios registros e regras de atendimento.",
+    "exemplo": "class Contador {\n  constructor(valor = 0) { this.valor = valor; }\n  incrementar() { this.valor += 1; }\n}"
+  },
+  {
+    "id": "programacao-funcional",
+    "termo": "Programação funcional",
+    "resumo": "Foco em funções puras, imutabilidade e composição",
+    "tags": ["Paradigmas", "Imutabilidade"],
+    "definicao": "Paradigma que trata a computação como avaliação de funções matemáticas, priorizando imutabilidade e evitando efeitos colaterais (alterações fora da função). Funções podem ser passadas como valores e compostas em pipelines previsíveis. Em JavaScript, map, filter e reduce refletem esse estilo.",
+    "analogia": "Uma linha de filtros de água: cada estágio recebe um fluxo, transforma sem sujar o tanque original e entrega o próximo.",
+    "exemplo": "const precos = [10, 20, 30];\nconst comDesconto = precos.map((p) => p * 0.9);"
+  }
+]

@@ -1,0 +1,136 @@
+[
+  {
+    "id": "busca-linear",
+    "termo": "Busca linear",
+    "resumo": "Varredura sequencial elemento por elemento até encontrar o alvo",
+    "tags": ["Busca", "Sequencial"],
+    "definicao": "Algoritmo de busca que percorre uma coleção do início ao fim, comparando cada item com o valor procurado até achá-lo ou esgotar os elementos. Não exige que os dados estejam ordenados e funciona em arrays ou listas encadeadas. No pior caso, visita todos os n elementos, resultando em tempo O(n).",
+    "analogia": "Procurar uma chave dentro de um chaveiro sem etiqueta, testando chave por chave na fechadura.",
+    "exemplo": "function buscaLinear(arr, alvo) {\n  for (let i = 0; i < arr.length; i++) {\n    if (arr[i] === alvo) return i;\n  }\n  return -1;\n}"
+  },
+  {
+    "id": "busca-binaria",
+    "termo": "Busca binária",
+    "resumo": "Divisão ao meio repetida em coleções ordenadas",
+    "tags": ["Busca", "Logarítmica"],
+    "definicao": "Algoritmo eficiente para estruturas ordenadas que compara o alvo com o elemento central e descarta metade do intervalo a cada passo. Exige acesso direto por índice, como em arrays. Sua complexidade de tempo é O(log n), tornando-a muito rápida em listas grandes.",
+    "analogia": "Abrir um dicionário no meio, ver se a palavra vem antes ou depois e repetir o corte na metade restante.",
+    "exemplo": "function buscaBinaria(arr, alvo) {\n  let esq = 0, dir = arr.length - 1;\n  while (esq <= dir) {\n    const meio = Math.floor((esq + dir) / 2);\n    if (arr[meio] === alvo) return meio;\n    if (arr[meio] < alvo) esq = meio + 1; else dir = meio - 1;\n  }\n  return -1;\n}"
+  },
+  {
+    "id": "busca-em-largura-bfs",
+    "termo": "Busca em largura (BFS)",
+    "resumo": "Exploração de grafos ou árvores camada por camada",
+    "tags": ["Busca", "Grafos"],
+    "definicao": "Algoritmo de travessia que visita todos os vizinhos diretos de um nó antes de avançar para o próximo nível de profundidade. Costuma usar uma fila (FIFO — primeiro a entrar, primeiro a sair) para controlar a ordem de visita. Em grafos sem peso nas arestas, encontra o caminho mais curto em número de passos.",
+    "analogia": "Propagar um aviso em uma rede de contatos: primeiro avisa amigos diretos, depois os amigos deles.",
+    "exemplo": "function bfs(grafo, inicio) {\n  const fila = [inicio], visitados = new Set([inicio]);\n  while (fila.length) {\n    const atual = fila.shift();\n    for (const v of grafo[atual] || []) if (!visitados.has(v)) { visitados.add(v); fila.push(v); }\n  }\n}"
+  },
+  {
+    "id": "busca-em-profundidade-dfs",
+    "termo": "Busca em profundidade (DFS)",
+    "resumo": "Exploração de um caminho até o fim antes de recuar",
+    "tags": ["Busca", "Grafos"],
+    "definicao": "Algoritmo de travessia que avança o máximo possível ao longo de cada ramificação antes de retroceder (backtracking) para testar outras rotas. Pode ser implementado com recursão ou com uma pilha explícita. É útil para detectar ciclos, ordenar dependências e analisar componentes conectados.",
+    "analogia": "Explorar um labirinto seguindo um corredor até o beco sem saída e voltando à última bifurcação.",
+    "exemplo": "function dfs(grafo, no, visitados = new Set()) {\n  if (visitados.has(no)) return;\n  visitados.add(no);\n  for (const vizinho of grafo[no] || []) dfs(grafo, vizinho, visitados);\n}"
+  },
+  {
+    "id": "ordenacao",
+    "termo": "Ordenação",
+    "resumo": "Reorganização de elementos segundo um critério definido",
+    "tags": ["Ordenação", "Algoritmos"],
+    "definicao": "Processo de dispor itens de uma coleção em ordem crescente, decrescente ou personalizada, como alfabética ou por data. Dados ordenados habilitam buscas rápidas e facilitam relatórios e deduplicação. Algoritmos variam em estabilidade (preservar empates), uso de memória e tempo.",
+    "analogia": "Organizar cartas de baralho na mão por naipe e valor antes de começar a rodada.",
+    "exemplo": "const numeros = [40, 5, 12];\nnumeros.sort((a, b) => a - b);\nconsole.log(numeros);"
+  },
+  {
+    "id": "bubble-sort",
+    "termo": "Bubble sort",
+    "resumo": "Ordenação por trocas sucessivas de pares vizinhos",
+    "tags": ["Ordenação", "Didático"],
+    "definicao": "Algoritmo simples que percorre a lista repetidamente comparando elementos adjacentes e trocando-os quando estão fora de ordem. A cada passagem, o maior valor restante tende a borbulhar para o final. Tem complexidade quadrática O(n ao quadrado) no pior e caso médio, sendo usado sobretudo para fins didáticos.",
+    "analogia": "Em uma fila fora de altura, pedir para duplas vizinhas trocarem de lugar até ninguém precisar trocar.",
+    "exemplo": "function bubbleSort(arr) {\n  const copia = [...arr];\n  for (let i = 0; i < copia.length; i++)\n    for (let j = 0; j < copia.length - 1 - i; j++)\n      if (copia[j] > copia[j + 1]) [copia[j], copia[j + 1]] = [copia[j + 1], copia[j]];\n  return copia;\n}"
+  },
+  {
+    "id": "merge-sort",
+    "termo": "Merge sort",
+    "resumo": "Ordenação estável por divisão e intercalação",
+    "tags": ["Ordenação", "Dividir e conquistar"],
+    "definicao": "Algoritmo baseado em dividir e conquistar que quebra a coleção ao meio recursivamente e depois mescla as metades já ordenadas. Garante tempo O(n log n) mesmo no pior caso e mantém a ordem relativa de elementos iguais. Em troca, geralmente exige memória auxiliar proporcional ao tamanho da entrada.",
+    "analogia": "Separar dois baralhos já ordenados e intercalá-los pegando sempre a menor carta do topo de cada pilha.",
+    "exemplo": "function mergeSort(arr) {\n  if (arr.length <= 1) return arr;\n  const meio = Math.floor(arr.length / 2);\n  const esq = mergeSort(arr.slice(0, meio)), dir = mergeSort(arr.slice(meio));\n  return esq.length && dir.length ? [...esq, ...dir].sort((a, b) => a - b) : [...esq, ...dir];\n}"
+  },
+  {
+    "id": "quick-sort",
+    "termo": "Quick sort",
+    "resumo": "Ordenação rápida por particionamento em torno de pivô",
+    "tags": ["Ordenação", "Dividir e conquistar"],
+    "definicao": "Algoritmo que escolhe um elemento pivô e particiona os demais entre menores e maiores que ele, ordenando cada parte recursivamente. Na prática costuma ser muito rápido e usar pouca memória extra. Escolhas ruins de pivô podem degradar o pior caso para O(n ao quadrado).",
+    "analogia": "Separar uma turma por altura usando um aluno de referência: menores à esquerda e maiores à direita.",
+    "exemplo": "function quickSort(arr) {\n  if (arr.length <= 1) return arr;\n  const pivo = arr[0], resto = arr.slice(1);\n  return [...quickSort(resto.filter((x) => x <= pivo)), pivo, ...quickSort(resto.filter((x) => x > pivo))];\n}"
+  },
+  {
+    "id": "recursao",
+    "termo": "Recursão",
+    "resumo": "Função que chama a si mesma para subproblemas menores",
+    "tags": ["Recursão", "Padrão"],
+    "definicao": "Técnica em que uma função resolve um problema invocando a si própria com entradas reduzidas até atingir uma condição de parada. Cada chamada ativa ocupa espaço na call stack (pilha de chamadas). Sem parada adequada, causa estouro de pilha (stack overflow).",
+    "analogia": "Abrir bonecas russas uma dentro da outra até encontrar a menor peça que não abre mais.",
+    "exemplo": "function fatorial(n) {\n  if (n <= 1) return 1;\n  return n * fatorial(n - 1);\n}"
+  },
+  {
+    "id": "caso-base",
+    "termo": "Caso base",
+    "resumo": "Condição de parada que encerra a recursão",
+    "tags": ["Recursão", "Condição"],
+    "definicao": "Cenário simples e direto de uma função recursiva cuja resposta é devolvida sem novas chamadas a si mesma. Ele impede loops infinitos e ancora a recomposição dos resultados na volta da pilha. Todo algoritmo recursivo correto exige pelo menos um caso base alcançável.",
+    "analogia": "A linha de chegada de uma corrida de revezamento: quando o último corredor cruza, ninguém mais passa o bastão.",
+    "exemplo": "function contagemRegressiva(n) {\n  if (n <= 0) return \"Fim\";\n  return contagemRegressiva(n - 1);\n}"
+  },
+  {
+    "id": "complexidade-de-tempo",
+    "termo": "Complexidade de tempo",
+    "resumo": "Crescimento do tempo de execução conforme a entrada",
+    "tags": ["Complexidade", "Desempenho"],
+    "definicao": "Medida assintótica de como o número de operações de um algoritmo cresce quando o tamanho da entrada aumenta. Em vez de cronômetro em segundos — que varia por hardware —, foca na taxa de crescimento. Ajuda a prever gargalos antes de rodar o sistema em produção.",
+    "analogia": "Estimar quanto tempo leva para corrigir provas: 10 alunos é rápido, mas 10 mil exige outro método.",
+    "exemplo": "function somaPares(n) {\n  let total = 0;\n  for (let i = 0; i < n; i++) total += i;\n  return total;\n}"
+  },
+  {
+    "id": "notacao-big-o",
+    "termo": "Notação Big O",
+    "resumo": "Limite superior assintótico para o crescimento de custos",
+    "tags": ["Complexidade", "Matemática"],
+    "definicao": "Linguagem matemática usada para descrever o teto de crescimento de tempo ou memória de um algoritmo em função de n, ignorando constantes e termos menores. Geralmente representa o cenário de pior caso para dar garantias conservadoras. Compara famílias de algoritmos de forma padronizada.",
+    "analogia": "Informar a capacidade máxima de lotação de um elevador para planejar o fluxo em horários de pico."
+  },
+  {
+    "id": "o-1",
+    "termo": "O(1)",
+    "resumo": "Custo constante, independente do tamanho da entrada",
+    "tags": ["Complexidade", "Constante"],
+    "definicao": "Indica complexidade constante: o número de operações permanece praticamente igual mesmo se a entrada crescer de dez para milhões de itens. Exemplos incluem acessar um índice de array ou inserir no topo de uma pilha. É o padrão de referência para operações imediatas.",
+    "analogia": "Abrir a primeira página de um livro: não importa se o livro tem 50 ou 1.000 páginas.",
+    "exemplo": "function primeiroElemento(arr) {\n  return arr[0];\n}"
+  },
+  {
+    "id": "o-n",
+    "termo": "O(n)",
+    "resumo": "Custo linear, proporcional ao tamanho da entrada",
+    "tags": ["Complexidade", "Linear"],
+    "definicao": "Indica complexidade linear: dobrar o tamanho da entrada tende a dobrar, em ordem de grandeza, o tempo ou espaço necessário. Ocorre tipicamente quando cada item precisa ser visitado uma vez. É comum em somatórios, cópias de arrays e buscas lineares.",
+    "analogia": "Carimbar 100 ingressos leva cerca de dez vezes mais tempo que carimbar 10 ingressos no mesmo ritmo.",
+    "exemplo": "function maiorValor(arr) {\n  let max = arr[0];\n  for (const x of arr) if (x > max) max = x;\n  return max;\n}"
+  },
+  {
+    "id": "o-log-n",
+    "termo": "O(log n)",
+    "resumo": "Custo logarítmico, reduzindo o problema por fator fixo",
+    "tags": ["Complexidade", "Logarítmica"],
+    "definicao": "Indica complexidade logarítmica: o número de passos cresce muito devagar porque uma fração constante do problema é descartada a cada etapa. É típica de buscas binárias e árvores balanceadas. Mesmo entradas gigantes exigem poucas iterações.",
+    "analogia": "Adivinhar um número de 1 a 1 milhão perguntando sempre se é maior ou menor que a metade restante.",
+    "exemplo": "function passosMetade(n) {\n  let passos = 0;\n  while (n > 1) { n = Math.floor(n / 2); passos++; }\n  return passos;\n}"
+  }
+]

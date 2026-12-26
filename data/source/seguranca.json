@@ -1,0 +1,18 @@
+[
+  {
+    "id": "triade-cid",
+    "termo": "Tríade CID",
+    "resumo": "Três pilares clássicos da segurança da informação",
+    "tags": ["Fundamentos", "Governança"],
+    "definicao": "Modelo que resume os objetivos centrais da segurança da informação: Confidencialidade (acesso apenas a quem pode), Integridade (dados exatos e não adulterados) e Disponibilidade (acesso quando necessário).",
+    "analogia": "É como o cofre de um banco: o dinheiro não pode vazar (confidencialidade), nem ter o valor alterado (integridade), e precisa abrir no horário de expediente (disponibilidade)."
+  },
+  {
+    "id": "principais-malwares",
+    "termo": "Principais malwares",
+    "resumo": "Tipos mais comuns de softwares maliciosos e seus impactos",
+    "tags": ["Ameaças", "Malware"],
+    "definicao": "Famílias frequentes de código nocivo: vírus (anexa-se a arquivos e depende de execução), worm (se replica pela rede sozinho), trojan (disfarça-se de app legítimo), ransomware (bloqueia ou cifra dados por resgate) e spyware (monitora atividades).",
+    "analogia": "É como diferentes pragas em um pomar: algumas pegam carona nas frutas, outras se espalham pelo vento e outras trancam o galpão até você pagar."
+  }
+]

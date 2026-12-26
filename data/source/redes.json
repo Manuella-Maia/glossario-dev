@@ -1,0 +1,130 @@
+[
+  {
+    "id": "modelo-osi",
+    "termo": "Modelo OSI",
+    "resumo": "Arquitetura de referência em sete camadas para redes",
+    "tags": ["Modelos", "Camadas"],
+    "definicao": "Modelo conceitual criado pela ISO que divide a comunicação de rede em sete camadas: física, enlace, rede, transporte, sessão, apresentação e aplicação. Cada camada resolve um conjunto específico de responsabilidades e conversa com as camadas vizinhas. Serve como guia didático e de diagnóstico para entender onde ocorre uma falha.",
+    "analogia": "Enviar uma encomenda internacional seguindo etapas padronizadas: embalar, rotular, despachar no correio, transportar e conferir na entrega."
+  },
+  {
+    "id": "modelo-tcp-ip",
+    "termo": "Modelo TCP/IP",
+    "resumo": "Pilha prática de quatro camadas da internet",
+    "tags": ["Modelos", "Internet"],
+    "definicao": "Conjunto de protocolos e arquitetura em quatro camadas — acesso à rede, internet, transporte e aplicação — que sustenta o funcionamento real da internet. É mais enxuto e pragmático que o modelo OSI, agrupando funções próximas. A maioria das aplicações modernas, como navegadores e APIs, opera sobre ele.",
+    "analogia": "O sistema real de transporte de uma cidade — ruas, linhas, regras de trânsito e entregas — em vez de apenas o manual teórico de urbanismo."
+  },
+  {
+    "id": "endereco-ip",
+    "termo": "Endereço IP",
+    "resumo": "Identificador numérico de um dispositivo na rede",
+    "tags": ["Endereçamento", "Camada 3"],
+    "definicao": "Rótulo numérico atribuído a uma interface de rede para localizar e rotear pacotes entre dispositivos em redes IP. Existem versões como IPv4 (quatro blocos de 8 bits) e IPv6 (endereços maiores em hexadecimal). Pode ser privado, usado em redes locais, ou público, alcançável na internet.",
+    "analogia": "O endereço postal completo de um apartamento — rua, número e bloco — usado para entregar correspondências."
+  },
+  {
+    "id": "mascara-de-rede",
+    "termo": "Máscara de rede",
+    "resumo": "Bitmask que separa porção de rede e de host",
+    "tags": ["Endereçamento", "CIDR"],
+    "definicao": "Valor de 32 bits (no IPv4) aplicado a um endereço IP por operação lógica para distinguir qual parte identifica a rede e qual identifica o dispositivo (host). É frequentemente representada em notação CIDR, como /24. Permite ao equipamento saber se um destino está na mesma rede local ou exige um roteador.",
+    "analogia": "Separar o DDD e o prefixo do bairro do número exato da casa para saber se a entrega é local."
+  },
+  {
+    "id": "sub-rede",
+    "termo": "Sub-rede",
+    "resumo": "Divisão lógica de uma rede maior em blocos",
+    "tags": ["Endereçamento", "Segmentação"],
+    "definicao": "Segmento menor e isolado criado ao particionar um bloco de endereços IP maior, geralmente usando máscaras de rede ou CIDR. Melhora organização, segurança, controle de broadcast (difusão) e uso eficiente de IPs. Em nuvem, sub-redes públicas e privadas separam recursos expostos à internet de bancos internos.",
+    "analogia": "Dividir um condomínio grande em blocos ou alas independentes, cada uma com seu próprio controle de acesso."
+  },
+  {
+    "id": "endereco-mac",
+    "termo": "Endereço MAC",
+    "resumo": "Identificador físico gravado na placa de rede",
+    "tags": ["Endereçamento", "Camada 2"],
+    "definicao": "Endereço de hardware em formato hexadecimal (geralmente 48 bits) associado à interface de rede para comunicação local na camada de enlace. É usado por switches para encaminhar quadros Ethernet dentro do mesmo segmento. Ao contrário do IP, não serve para roteamento direto entre redes distantes pela internet.",
+    "analogia": "O número de série gravado no chassi de um veículo, diferente do endereço da garagem onde ele dorme hoje."
+  },
+  {
+    "id": "tcp",
+    "termo": "TCP",
+    "resumo": "Protocolo confiável e orientado a conexão",
+    "tags": ["Protocolos", "Transporte"],
+    "definicao": "Sigla para Transmission Control Protocol; estabelece conexão antes da troca de dados e garante entrega ordenada, sem perdas e com controle de congestionamento. Retransmite pacotes perdidos e confirma recebimentos (ACK). É indicado para páginas web, APIs, transferências de arquivos e e-mails.",
+    "analogia": "Enviar um livro pelos correios numerando as páginas e exigindo aviso de recebimento para refazer qualquer folha extraviada."
+  },
+  {
+    "id": "udp",
+    "termo": "UDP",
+    "resumo": "Protocolo rápido sem conexão nem retransmissão",
+    "tags": ["Protocolos", "Transporte"],
+    "definicao": "Sigla para User Datagram Protocol; envia datagramas sem abrir conexão prévia nem garantir ordem ou retransmissão de pacotes perdidos. Prioriza baixa latência (atraso) e simplicidade. É muito usado em transmissões ao vivo, chamadas de voz/vídeo, jogos online e consultas DNS.",
+    "analogia": "Narrar um jogo de futebol ao vivo pelo rádio: se um segundo de sinal falhar, você segue no lance atual em vez de pausar tudo."
+  },
+  {
+    "id": "dns",
+    "termo": "DNS",
+    "resumo": "Sistema que traduz domínios em endereços IP",
+    "tags": ["Protocolos", "Nomes"],
+    "definicao": "Sigla para Domain Name System; é um serviço hierárquico e distribuído que resolve nomes legíveis, como exemplo.com.br, em endereços IP. Utiliza registros (como A, AAAA, CNAME e MX) e caches para acelerar respostas. Sem ele, usuários precisariam memorizar números de servidores.",
+    "analogia": "A agenda de contatos do celular: você toca no nome da pessoa e o sistema busca o número real para conectar."
+  },
+  {
+    "id": "dhcp",
+    "termo": "DHCP",
+    "resumo": "Atribuição automática de IP e parâmetros de rede",
+    "tags": ["Protocolos", "Configuração"],
+    "definicao": "Sigla para Dynamic Host Configuration Protocol; entrega automaticamente endereço IP, máscara de rede, gateway padrão e servidores DNS a dispositivos que entram na rede. Evita conflitos manuais de endereçamento e gerencia prazos de concessão (lease). É padrão em Wi-Fi doméstico e redes corporativas.",
+    "analogia": "A recepção de um hotel que entrega temporariamente um número de quarto e a chave do Wi-Fi assim que você faz check-in."
+  },
+  {
+    "id": "http",
+    "termo": "HTTP",
+    "resumo": "Protocolo de requisição e resposta da web",
+    "tags": ["Protocolos", "Web"],
+    "definicao": "Sigla para Hypertext Transfer Protocol; define como clientes (navegadores, apps) e servidores trocam mensagens usando métodos (GET, POST), cabeçalhos e códigos de status. Por padrão, trafega sem criptografia na camada de aplicação. Serve de base para sites e APIs REST.",
+    "analogia": "Um balcão de pedidos com formulário padrão, mas escrevendo tudo em um cartão-postal aberto que terceiros podem ler."
+  },
+  {
+    "id": "https",
+    "termo": "HTTPS",
+    "resumo": "HTTP protegido por criptografia TLS e certificados",
+    "tags": ["Protocolos", "Segurança"],
+    "definicao": "Combinação de HTTP sobre TLS (Transport Layer Security), criptografando o tráfego e autenticando a identidade do servidor por certificados digitais. Impede espionagem, adulteração em trânsito e falsificação de domínio. É o padrão obrigatório para sites modernos e APIs.",
+    "analogia": "Enviar o mesmo pedido da web dentro de um envelope blindado lacrado e conferido por cartório antes de abrir."
+  },
+  {
+    "id": "roteador",
+    "termo": "Roteador",
+    "resumo": "Encaminha pacotes entre redes distintas usando tabelas",
+    "tags": ["Equipamentos", "Camada 3"],
+    "definicao": "Dispositivo de rede que interliga redes diferentes — como uma LAN doméstica à internet ou VPCs — escolhendo caminhos com base em endereços IP e tabelas de rotas. Realiza funções como NAT (tradução de endereços) e segmentação de tráfego. Atua principalmente na camada de rede.",
+    "analogia": "O cruzamento rodoviário com placas e centrais de tráfego que decidem qual estrada leva o caminhão à outra cidade."
+  },
+  {
+    "id": "switch",
+    "termo": "Switch",
+    "resumo": "Interliga dispositivos na mesma rede local por MAC",
+    "tags": ["Equipamentos", "Camada 2"],
+    "definicao": "Equipamento que conecta computadores, servidores e pontos de acesso em uma rede local, encaminhando quadros apenas para a porta do endereço MAC de destino. Isso reduz colisões e melhora a eficiência em relação a hubs antigos. Switches gerenciáveis também suportam VLANs (redes virtuais).",
+    "analogia": "Uma central telefônica interna de escritório que liga o ramal 10 direto ao ramal 24 sem tocar todos os telefones."
+  },
+  {
+    "id": "modem",
+    "termo": "Modem",
+    "resumo": "Converte sinais da operadora para o padrão de rede",
+    "tags": ["Equipamentos", "Acesso"],
+    "definicao": "Abreviação de modulador-demodulador; traduz o sinal transmitido pelo meio da operadora (fibra óptica, cabo coaxial ou linha) em sinais digitais utilizáveis pela rede local. Faz a ponte entre o provedor de internet e o equipamento interno. Em residências, costuma vir integrado ao roteador.",
+    "analogia": "Um adaptador de tomada e idioma que traduz o sinal da rua para o padrão que os aparelhos de casa entendem."
+  },
+  {
+    "id": "firewall",
+    "termo": "Firewall",
+    "resumo": "Filtra e bloqueia tráfego conforme políticas de segurança",
+    "tags": ["Equipamentos", "Segurança"],
+    "definicao": "Sistema de hardware, software ou nuvem que inspeciona pacotes ou conexões e aplica regras de permitir ou negar com base em IP, porta, protocolo e estado. Reduz a superfície de ataque entre redes confiáveis e não confiáveis. Em nuvem, complementa security groups e ACLs de rede.",
+    "analogia": "O segurança na portaria de um prédio verificando lista de visitantes, horário e andar permitido antes de liberar."
+  }
+]

@@ -1,0 +1,94 @@
+[
+  {
+    "id": "front-end",
+    "termo": "Front-end",
+    "resumo": "Camada visual e interativa que roda no navegador",
+    "tags": ["Web", "Interface"],
+    "definicao": "Parte de uma aplicação web com a qual o usuário interage diretamente, composta por estrutura, estilo e scripts executados no navegador.",
+    "analogia": "É como o salão, o cardápio e o atendimento de um restaurante: tudo o que o cliente vê e toca."
+  },
+  {
+    "id": "back-end",
+    "termo": "Back-end",
+    "resumo": "Lógica, regras de negócio e dados no servidor",
+    "tags": ["Web", "Servidor"],
+    "definicao": "Camada da aplicação que roda em servidores, processando requisições, aplicando regras de negócio, autenticando acessos e conversando com bancos de dados.",
+    "analogia": "É como a cozinha e a despensa do restaurante: preparam os pedidos e controlam o estoque longe dos olhos do cliente."
+  },
+  {
+    "id": "html",
+    "termo": "HTML",
+    "resumo": "Linguagem de marcação que estrutura páginas web",
+    "tags": ["Front-end", "Marcação"],
+    "definicao": "Sigla para HyperText Markup Language; define a estrutura e o significado semântico de títulos, parágrafos, links, formulários e mídias em um documento web.",
+    "analogia": "É como a planta estrutural e as paredes de uma casa, definindo onde fica cada cômodo.",
+    "exemplo": "<main>\n  <h1>Glossário TI</h1>\n  <p>Conceitos essenciais.</p>\n</main>"
+  },
+  {
+    "id": "css",
+    "termo": "CSS",
+    "resumo": "Folhas de estilo para cores, layout e tipografia",
+    "tags": ["Front-end", "Estilo"],
+    "definicao": "Sigla para Cascading Style Sheets; controla a aparência visual dos elementos HTML, incluindo cores, fontes, espaçamentos, alinhamento e animações.",
+    "analogia": "É como a pintura, os móveis e a iluminação que deixam a casa bonita e organizada.",
+    "exemplo": ".card {\n  padding: 16px;\n  border-radius: 8px;\n}"
+  },
+  {
+    "id": "javascript",
+    "termo": "JavaScript",
+    "resumo": "Linguagem que adiciona interatividade às páginas web",
+    "tags": ["Front-end", "Linguagem"],
+    "definicao": "Linguagem de programação executada nos navegadores para manipular o DOM (árvore de elementos da página), reagir a eventos e consumir APIs de forma assíncrona.",
+    "analogia": "É como a instalação elétrica e os interruptores da casa: faz portas abrirem, luzes acenderem e avisos dispararem.",
+    "exemplo": "const btn = document.querySelector(\"#salvar\");\nbtn.addEventListener(\"click\", () => console.log(\"Salvo\"));"
+  },
+  {
+    "id": "responsividade",
+    "termo": "Responsividade",
+    "resumo": "Adaptação do layout a diferentes telas e dispositivos",
+    "tags": ["UX", "CSS"],
+    "definicao": "Abordagem de design e desenvolvimento que ajusta grades, fontes e imagens conforme a largura da tela, evitando rolagem horizontal e perda de legibilidade.",
+    "analogia": "É como um móvel modular que cabe tanto num apartamento compacto quanto numa sala ampla.",
+    "exemplo": "@media (max-width: 768px) {\n  .grid { grid-template-columns: 1fr; }\n}"
+  },
+  {
+    "id": "dominio",
+    "termo": "Domínio",
+    "resumo": "Endereço legível usado para identificar um site",
+    "tags": ["Web", "Identidade"],
+    "definicao": "Nome legível por humanos, como exemplo.com.br, registrado para representar um site ou serviço na internet no lugar de endereços numéricos de rede.",
+    "analogia": "É como o nome comercial da sua loja na fachada, mais fácil de lembrar que as coordenadas geográficas exatas."
+  },
+  {
+    "id": "dns",
+    "termo": "DNS",
+    "resumo": "Sistema que traduz nomes de domínio em endereços IP",
+    "tags": ["Rede", "Infraestrutura"],
+    "definicao": "Sigla para Domain Name System; funciona como um diretório distribuído que resolve um domínio em um endereço IP (identificador numérico do servidor) para iniciar a conexão.",
+    "analogia": "É como a agenda de contatos do celular: você toca no nome da pessoa e o aparelho disca o número real."
+  },
+  {
+    "id": "dom",
+    "termo": "DOM",
+    "resumo": "Representação em árvore da página acessível por código",
+    "tags": ["Front-end", "Navegador"],
+    "definicao": "Sigla para Document Object Model; é a interface em memória que o navegador cria a partir do HTML, permitindo ler, alterar ou remover elementos em tempo real.",
+    "analogia": "É como o mapa vivo de uma maquete: se você troca uma peça nela, a exposição muda na hora."
+  },
+  {
+    "id": "navegador",
+    "termo": "Navegador",
+    "resumo": "Programa que baixa, interpreta e exibe aplicações web",
+    "tags": ["Web", "Cliente"],
+    "definicao": "Software cliente que solicita recursos via HTTP/HTTPS, renderiza HTML e CSS, executa JavaScript e aplica políticas de segurança de origem.",
+    "analogia": "É como o leitor de quadrinhos e rádio portátil que traduz o sinal recebido em imagem e som para você."
+  },
+  {
+    "id": "acessibilidade-web",
+    "termo": "Acessibilidade web",
+    "resumo": "Práticas para tornar sites utilizáveis por todas as pessoas",
+    "tags": ["UX", "Inclusão"],
+    "definicao": "Conjunto de técnicas — como contraste adequado, navegação por teclado e atributos ARIA (rótulos para tecnologias assistivas) — para que pessoas com deficiência usem a web.",
+    "analogia": "É como instalar rampas, corrimãos e placas em braile para que qualquer visitante entre e circule com autonomia."
+  }
+]

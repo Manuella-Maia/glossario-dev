@@ -1,0 +1,101 @@
+[
+  {
+    "id": "classe",
+    "termo": "Classe",
+    "resumo": "Molde que define atributos e métodos de objetos",
+    "tags": ["Base", "Modelagem"],
+    "definicao": "Estrutura que especifica os atributos (dados) e métodos (funções) compartilhados por um conjunto de objetos. Ela atua como um projeto reutilizável, sem ocupar espaço como um registro individual até ser usada. Em JavaScript, a palavra-chave class oferece sintaxe limpa sobre protótipos.",
+    "analogia": "A planta baixa de uma casa: ela descreve cômodos e instalações, mas não é o imóvel pronto.",
+    "exemplo": "class Bicicleta {\n  constructor(marchas) {\n    this.marchas = marchas;\n  }\n}"
+  },
+  {
+    "id": "objeto",
+    "termo": "Objeto",
+    "resumo": "Unidade que reúne estado e comportamentos relacionados",
+    "tags": ["Base", "Estado"],
+    "definicao": "Entidade em memória que combina dados (propriedades ou atributos) e operações (métodos) em um único bloco lógico. Ele representa algo do domínio do sistema, como um usuário, carrinho ou contrato. Em JavaScript, objetos também podem ser criados literalmente sem depender de classe.",
+    "analogia": "Uma ficha de veículo que guarda placa e quilometragem junto com a revisão daquele carro.",
+    "exemplo": "const produto = {\n  nome: \"Teclado\",\n  preco: 180,\n  aplicarDesconto(taxa) { return this.preco * (1 - taxa); }\n};"
+  },
+  {
+    "id": "instancia",
+    "termo": "Instância",
+    "resumo": "Exemplar concreto criado a partir de uma classe",
+    "tags": ["Base", "Alocação"],
+    "definicao": "Ocorrência específica e independente gerada ao instanciar uma classe, geralmente com o operador new. Cada instância mantém seus próprios valores de atributos sem sobrescrever outras cópias. Assim, duas instâncias da mesma classe podem ter estados distintos ao mesmo tempo.",
+    "analogia": "Cada copo fabricado no mesmo molde: todos têm o formato padrão, mas um pode estar com água e outro vazio.",
+    "exemplo": "const bike1 = new Bicicleta(21);\nconst bike2 = new Bicicleta(18);\nconsole.log(bike1.marchas, bike2.marchas);"
+  },
+  {
+    "id": "atributo",
+    "termo": "Atributo",
+    "resumo": "Característica ou dado associado a uma classe ou objeto",
+    "tags": ["Base", "Dados"],
+    "definicao": "Variável ou campo vinculado a um objeto que armazena parte do seu estado atual, como saldo, título ou status. Em orientação a objetos, costuma ser lido e alterado por métodos para preservar regras de consistência. Em JavaScript, aparece como propriedade no objeto ou campo na classe.",
+    "analogia": "Os campos de um crachá — nome, cargo e matrícula — que identificam aquele portador.",
+    "exemplo": "class Conta {\n  constructor(titular) {\n    this.titular = titular;\n    this.saldo = 0;\n  }\n}"
+  },
+  {
+    "id": "metodo",
+    "termo": "Método",
+    "resumo": "Função pertencente a uma classe ou objeto",
+    "tags": ["Base", "Comportamento"],
+    "definicao": "Função definida dentro de uma classe ou objeto que executa ações e pode consultar ou modificar o estado interno. Ao contrário de funções soltas, ele acessa o contexto da própria instância via this. Isso organiza operações perto dos dados que elas manipulam.",
+    "analogia": "Os botões de um controle remoto — ligar, pausar e ajustar volume — ligados ao aparelho.",
+    "exemplo": "class Contador {\n  constructor() { this.valor = 0; }\n  incrementar() { this.valor += 1; }\n}"
+  },
+  {
+    "id": "construtor",
+    "termo": "Construtor",
+    "resumo": "Método especial que inicializa uma nova instância",
+    "tags": ["Base", "Inicialização"],
+    "definicao": "Método invocado automaticamente no momento em que um objeto é criado, responsável por definir valores iniciais e validar pré-requisitos. Ele garante que a instância nasça em um estado válido antes de ser usada. Em JavaScript, é declarado como constructor dentro da classe.",
+    "analogia": "A configuração inicial de um celular novo — idioma, conta e segurança — antes de abrir os apps.",
+    "exemplo": "class Usuario {\n  constructor(email) {\n    if (!email.includes(\"@\")) throw new Error(\"E-mail inválido\");\n    this.email = email;\n  }\n}"
+  },
+  {
+    "id": "encapsulamento",
+    "termo": "Encapsulamento",
+    "resumo": "Ocultação do estado interno e controle de acesso",
+    "tags": ["Pilares", "Segurança"],
+    "definicao": "Princípio de esconder detalhes internos de um objeto e expor apenas operações seguras para interagir com ele. Isso impede que código externo coloque o estado em valores inválidos por engano. Em JavaScript, campos privados com prefixo # reforçam esse isolamento em tempo de execução.",
+    "analogia": "O painel de um carro: você gira o volante e pisa no freio, sem mexer direto na pressão do motor.",
+    "exemplo": "class Cofre {\n  #saldo = 0;\n  depositar(valor) { if (valor > 0) this.#saldo += valor; }\n  verSaldo() { return this.#saldo; }\n}"
+  },
+  {
+    "id": "heranca",
+    "termo": "Herança",
+    "resumo": "Reaproveitamento de estrutura e comportamento entre classes",
+    "tags": ["Pilares", "Reuso"],
+    "definicao": "Mecanismo em que uma classe filha (subclasse) estende uma classe pai (superclasse) para herdar atributos e métodos. Ela permite especializar comportamentos sem duplicar código base, embora hierarquias profundas aumentem o acoplamento. Em JavaScript, usa-se extends e super().",
+    "analogia": "Receber regras gerais de um regulamento de condomínio e acrescentar normas específicas do seu bloco.",
+    "exemplo": "class Funcionario {\n  constructor(nome) { this.nome = nome; }\n}\nclass Gerente extends Funcionario {\n  constructor(nome, setor) { super(nome); this.setor = setor; }\n}"
+  },
+  {
+    "id": "polimorfismo",
+    "termo": "Polimorfismo",
+    "resumo": "Mesma chamada de método com respostas distintas",
+    "tags": ["Pilares", "Flexibilidade"],
+    "definicao": "Capacidade de objetos de diferentes tipos responderem à mesma interface ou método, cada um com sua própria implementação. Isso permite que o código chamador trate coleções heterogêneas sem múltiplos desvios condicionais. Em JavaScript, ocorre por sobrescrita de métodos ou duck typing.",
+    "analogia": "Apertar o botão de reprodução em um fone ou em uma TV: o comando é igual, mas o efeito varia.",
+    "exemplo": "class Pix { pagar() { return \"Pago via PIX\"; } }\nclass Cartao { pagar() { return \"Pago no cartão\"; } }\nconst meios = [new Pix(), new Cartao()];\nconsole.log(meios.map((m) => m.pagar()));"
+  },
+  {
+    "id": "abstracao",
+    "termo": "Abstracao",
+    "resumo": "Destaque do essencial ocultando complexidade interna",
+    "tags": ["Pilares", "Clareza"],
+    "definicao": "Processo de modelar apenas os aspectos relevantes de um conceito para o problema atual, escondendo mecânicas internas desnecessárias. Ela reduz carga cognitiva e facilita evoluir implementações sem quebrar quem consome o serviço. Em POO, aparece em classes base, interfaces e métodos de alto nível.",
+    "analogia": "Pedir um café apertando um botão na máquina sem precisar conhecer válvulas, pressão e temperatura.",
+    "exemplo": "class Relatorio {\n  gerar() { const dados = this.#coletar(); return dados.join(\", \"); }\n  #coletar() { return [\"jan\", \"fev\"]; }\n}"
+  },
+  {
+    "id": "interface",
+    "termo": "Interface",
+    "resumo": "Contrato de propriedades e métodos sem implementação",
+    "tags": ["Contratos", "Tipagem"],
+    "definicao": "Especificação de um contrato que define quais métodos ou propriedades um tipo deve fornecer, promovendo baixo acoplamento entre módulos. JavaScript puro não possui interfaces nativas na linguagem, por isso TypeScript é usado para declarar e validar esses contratos em tempo de compilação. No exemplo abaixo, o trecho segue o formato solicitado em TypeScript.",
+    "analogia": "Uma tomada padrão de três pinos: qualquer aparelho que siga o formato encaixa, independente da marca.",
+    "exemplo": "interface RepositorioUsuario {\n  buscarPorId(id: string): Promise<string | null>;\n  salvar(nome: string): Promise<void>;\n}"
+  }
+]

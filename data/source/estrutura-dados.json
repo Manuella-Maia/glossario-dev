@@ -1,0 +1,115 @@
+[
+  {
+    "id": "estrutura-de-dados",
+    "termo": "Estrutura de dados",
+    "resumo": "Formato organizado para armazenar e acessar informações na memória",
+    "tags": ["Conceitos", "Memória"],
+    "definicao": "Forma especializada de organizar, armazenar e manipular dados para que operações como busca, inserção e remoção sejam eficientes. Cada estrutura define compromissos distintos entre velocidade e consumo de memória. Escolher a adequada impacta diretamente o desempenho de algoritmos.",
+    "analogia": "A diferença entre guardar livros soltos no chão ou organizá-los por assunto em estantes numeradas.",
+    "exemplo": "const mapa = new Map();\nmap.set(\"id-1\", { nome: \"Ana\" });\nconsole.log(mapa.get(\"id-1\"));"
+  },
+  {
+    "id": "array",
+    "termo": "Array",
+    "resumo": "Coleção ordenada com acesso direto por índice numérico",
+    "tags": ["Listas", "Acesso direto"],
+    "definicao": "Estrutura que armazena elementos em sequência, permitindo leitura em tempo constante O(1) — tempo que não cresce com o tamanho da coleção — por meio de um índice inteiro. Inserções ou remoções no meio costumam exigir deslocamento de vizinhos. Em JavaScript, Array é dinâmico e pode conter valores de tipos variados.",
+    "analogia": "Uma fileira de caixas numeradas de 0 em diante: você abre a caixa 2 direto sem contar as outras.",
+    "exemplo": "const notas = [8, 9, 7];\nconsole.log(notas[0]);\nnotas.push(10);"
+  },
+  {
+    "id": "lista",
+    "termo": "Lista",
+    "resumo": "Sequência linear de elementos com ordem definida",
+    "tags": ["Listas", "Sequência"],
+    "definicao": "Abstração de coleção linear em que os itens mantêm ordem e suportam operações como inserir, remover, consultar e percorrer. Ela pode ser implementada sobre um array contíguo ou por nós encadeados. O custo de cada operação depende da implementação escolhida.",
+    "analogia": "Uma lista de compras em ordem: você pode ler de cima a baixo, riscar um item ou acrescentar outro ao final.",
+    "exemplo": "const tarefas = [\"estudar\", \"codar\"];\ntarefas.splice(1, 0, \"revisar\");\nconsole.log(tarefas);"
+  },
+  {
+    "id": "lista-encadeada",
+    "termo": "Lista encadeada",
+    "resumo": "Nós conectados por referências em vez de memória contígua",
+    "tags": ["Listas", "Ponteiros"],
+    "definicao": "Estrutura linear formada por nós onde cada nó guarda um valor e uma referência (ponteiro) para o próximo nó. Inserir ou remover no início costuma ser O(1), mas acessar um índice arbitrário exige percorrer a cadeia. Isso evita realocar um bloco grande de memória ao crescer.",
+    "analogia": "Um trem de vagões ou uma caça ao tesouro: cada pista indica onde está o próximo envelope.",
+    "exemplo": "const no2 = { valor: 20, proximo: null };\nconst cabeca = { valor: 10, proximo: no2 };\nconsole.log(cabeca.proximo.valor);"
+  },
+  {
+    "id": "fila",
+    "termo": "Fila",
+    "resumo": "Estrutura em que o primeiro a entrar sai primeiro",
+    "tags": ["Filas e pilhas", "FIFO"],
+    "definicao": "Estrutura linear restrita onde novos elementos entram pelo fim (enfileirar) e saem pelo início (desenfileirar). É muito usada em processamento assíncrono, filas de impressão e controle de requisições. Em JavaScript, shift em arrays grandes pode ser custoso, então estruturas dedicadas costumam ser preferidas.",
+    "analogia": "A fila de um caixa de supermercado: quem chegou primeiro é atendido e liberado antes.",
+    "exemplo": "const fila = [\"job-1\", \"job-2\"];\nfila.push(\"job-3\");\nconst proximo = fila.shift();"
+  },
+  {
+    "id": "pilha",
+    "termo": "Pilha",
+    "resumo": "O último a entrar é o primeiro a sair",
+    "tags": ["Filas e pilhas", "LIFO"],
+    "definicao": "Estrutura de dados em que se insere e remove apenas pelo topo. Ela sustenta mecanismos como desfazer ações (undo), navegação de histórico e a call stack (pilha de chamadas) de funções. Operações de push e pop ocorrem em tempo constante.",
+    "analogia": "Uma pilha de pratos: você retira primeiro o que está em cima.",
+    "exemplo": "const pilha = [1, 2];\npilha.push(3);\npilha.pop();"
+  },
+  {
+    "id": "fifo",
+    "termo": "FIFO",
+    "resumo": "Política First-In, First-Out característica das filas",
+    "tags": ["Filas e pilhas", "Ordenação"],
+    "definicao": "Sigla em inglês para First-In, First-Out (primeiro a entrar, primeiro a sair), regra de atendimento de uma fila. Garante ordem cronológica justa entre eventos ou tarefas pendentes. É comum em buffers de rede e sistemas de mensageria.",
+    "analogia": "A ordem de chegada em um consultório sem encaixe: o primeiro paciente da manhã entra primeiro."
+  },
+  {
+    "id": "lifo",
+    "termo": "LIFO",
+    "resumo": "Política Last-In, First-Out característica das pilhas",
+    "tags": ["Filas e pilhas", "Ordenação"],
+    "definicao": "Sigla em inglês para Last-In, First-Out (último a entrar, primeiro a sair), princípio que rege as pilhas. Prioriza o item mais recente para reversão imediata ou processamento aninhado. Aparece em analisadores sintáticos e rastreamento de erros.",
+    "analogia": "Pegar uma camisa numa pilha dobrada: você puxa a última que foi colocada no topo."
+  },
+  {
+    "id": "arvore",
+    "termo": "Árvore",
+    "resumo": "Estrutura hierárquica de nós ligados sem ciclos",
+    "tags": ["Árvores", "Hierarquia"],
+    "definicao": "Estrutura não linear composta por um nó raiz e subárvores de nós filhos, conectadas de modo que não existam ciclos fechados. Modela naturalmente relações pai-filho, como pastas de arquivos ou o DOM (árvore de elementos) de uma página. Operações de busca dependem da altura da árvore.",
+    "analogia": "Um organograma de empresa ou a árvore genealógica da família, partindo de uma origem comum."
+  },
+  {
+    "id": "arvore-binaria",
+    "termo": "Árvore binária",
+    "resumo": "Árvore em que cada nó tem no máximo dois filhos",
+    "tags": ["Árvores", "Busca"],
+    "definicao": "Tipo de árvore em que cada nó possui no máximo dois descendentes, convencionalmente chamados de filho esquerdo e filho direito. Variações balanceadas, como árvores de busca binária, reduzem buscas para tempo logarítmico. Servem de base para heaps (estruturas de prioridade) e índices.",
+    "analogia": "Um chaveamento de torneio com duas opções por rodada: avançar pela chave da esquerda ou da direita.",
+    "exemplo": "const no = {\n  valor: 10,\n  esq: { valor: 5, esq: null, dir: null },\n  dir: { valor: 15, esq: null, dir: null }\n};"
+  },
+  {
+    "id": "hashmap",
+    "termo": "HashMap",
+    "resumo": "Tabela associativa de pares chave-valor com busca rápida",
+    "tags": ["HashMap", "Chave-valor"],
+    "definicao": "Estrutura que associa chaves a valores usando uma função hash para calcular diretamente o compartimento (bucket) de armazenamento. Em média, oferece inserção, consulta e remoção em tempo O(1). Em JavaScript, Map e objetos literais desempenham papéis semelhantes.",
+    "analogia": "Um guarda-volumes em que o número do seu ticket aponta direto para o armário certo, sem olhar um por um.",
+    "exemplo": "const cache = new Map();\ncache.set(\"user:42\", \"Lucas\");\nconsole.log(cache.get(\"user:42\"));"
+  },
+  {
+    "id": "funcao-hash",
+    "termo": "Função hash",
+    "resumo": "Algoritmo que converte uma chave em índice ou resumo fixo",
+    "tags": ["HashMap", "Indexação"],
+    "definicao": "Função determinística — sempre devolve a mesma saída para a mesma entrada — que transforma uma chave em um número inteiro de tamanho controlado. Em tabelas hash, esse valor é reduzido ao intervalo de posições disponíveis. Uma boa distribuição minimiza agrupamentos ineficientes.",
+    "analogia": "Uma regra de triagem no correio que olha o CEP e manda a carta direto para o galpão daquela região.",
+    "exemplo": "function hashSimples(chave, tamanho) {\n  let soma = 0;\n  for (const ch of chave) soma += ch.charCodeAt(0);\n  return soma % tamanho;\n}"
+  },
+  {
+    "id": "colisao",
+    "termo": "Colisão",
+    "resumo": "Duas chaves diferentes gerando o mesmo índice no hash",
+    "tags": ["HashMap", "Tratamento"],
+    "definicao": "Situação em que duas chaves distintas produzem o mesmo endereço calculado pela função hash dentro de uma tabela. É inevitável pelo princípio da casa dos pombos quando há mais chaves possíveis que posições. Estruturas resolvem colisões por encadeamento (listas no balde) ou endereçamento aberto.",
+    "analogia": "Dois moradores de ruas diferentes caírem no mesmo código de entrega e o carteiro conferir o nome na porta."
+  }
+]

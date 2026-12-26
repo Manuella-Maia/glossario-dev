@@ -1,0 +1,91 @@
+[
+  {
+    "id": "api-rest",
+    "termo": "API REST",
+    "resumo": "Interface web baseada em recursos e protocolo HTTP",
+    "tags": ["API", "Arquitetura", "HTTP"],
+    "definicao": "Estilo de arquitetura para APIs (interfaces de programação) que expõe recursos por URIs e usa métodos HTTP padrão, geralmente sem guardar estado de sessão entre requisições.",
+    "analogia": "É como o balcão de atendimento de um órgão público com formulários padronizados: qualquer sistema que siga as regras consegue pedir ou enviar dados."
+  },
+  {
+    "id": "endpoints",
+    "termo": "Endpoints",
+    "resumo": "Endereços específicos onde uma API recebe chamadas",
+    "tags": ["API", "Rotas"],
+    "definicao": "Pontos de acesso concretos de uma API, definidos pela combinação de método HTTP e caminho (como GET /usuarios), onde o servidor recebe requisições e devolve respostas.",
+    "analogia": "São como os guichês numerados de um banco: cada um resolve um tipo de solicitação específica."
+  },
+  {
+    "id": "rotas",
+    "termo": "Rotas",
+    "resumo": "Mapeamento de caminhos URL para controladores no servidor",
+    "tags": ["Backend", "Roteamento"],
+    "definicao": "Regras no framework de servidor que associam um caminho de URL e um verbo HTTP a uma função ou controller responsável por atender aquela chamada.",
+    "analogia": "É como a sinalização interna de um shopping que direciona cada visitante para o corredor certo."
+  },
+  {
+    "id": "json",
+    "termo": "JSON",
+    "resumo": "Formato textual leve de troca de dados estruturados",
+    "tags": ["Dados", "Padrao"],
+    "definicao": "Sigla para JavaScript Object Notation; formato de texto baseado em pares chave-valor, listas e tipos primitivos, amplamente usado em requisições e respostas de APIs.",
+    "analogia": "É como uma ficha de pedido preenchida em campos claros que tanto o navegador quanto o servidor entendem sem tradução complexa.",
+    "exemplo": "{\n  \"id\": 1,\n  \"nome\": \"Manuella\",\n  \"ativo\": true\n}"
+  },
+  {
+    "id": "http-https",
+    "termo": "HTTP/HTTPS",
+    "resumo": "Protocolo de comunicação web e sua versão criptografada",
+    "tags": ["Protocolo", "Seguranca", "Rede"],
+    "definicao": "HTTP é o protocolo de requisição e resposta da web; HTTPS adiciona TLS (criptografia de transporte) e autenticação de servidor para proteger confidencialidade e integridade dos dados.",
+    "analogia": "É a diferença entre enviar um cartão-postal legível no caminho (HTTP) e mandar uma carta lacrada em cofre blindado (HTTPS)."
+  },
+  {
+    "id": "metodos-http",
+    "termo": "Métodos HTTP",
+    "resumo": "Verbos que indicam a intenção da requisição na web",
+    "tags": ["HTTP", "API REST"],
+    "definicao": "Comandos como GET (ler), POST (criar), PUT/PATCH (substituir ou atualizar parcialmente) e DELETE (remover) que comunicam ao servidor a ação desejada sobre um recurso.",
+    "analogia": "São como os verbos de uma ordem de serviço: consultar, cadastrar, corrigir ou arquivar."
+  },
+  {
+    "id": "middlewares",
+    "termo": "Middlewares",
+    "resumo": "Funções intermediárias no pipeline de requisição e resposta",
+    "tags": ["Pipeline", "Backend"],
+    "definicao": "Funções executadas em cadeia antes ou depois do manipulador final da rota para validar tokens, registrar logs, tratar erros ou transformar dados da requisição.",
+    "analogia": "São como os postos de inspeção em um aeroporto: raio-X, conferência de passaporte e etiqueta de bagagem antes do embarque."
+  },
+  {
+    "id": "camadas-backend",
+    "termo": "Camadas do backend",
+    "resumo": "Separação em rotas, controllers, services e repositórios",
+    "tags": ["Arquitetura", "Organizacao"],
+    "definicao": "Divisão lógica do servidor em que rotas recebem HTTP, controllers adaptam entrada e saída, services concentram regras de negócio e repositórios isolam consultas ao banco.",
+    "analogia": "É como uma linha de montagem dividida entre recepção, supervisão de regras e almoxarifado, evitando que tudo vire uma bagunça."
+  },
+  {
+    "id": "arquitetura-em-camadas",
+    "termo": "Arquitetura em camadas",
+    "resumo": "Estilo estrutural que desacopla apresentação, domínio e dados",
+    "tags": ["Arquitetura", "Manutencao"],
+    "definicao": "Organização de software em níveis com responsabilidades distintas e dependências controladas, facilitando testes unitários, leitura do código e troca de tecnologias.",
+    "analogia": "É como um prédio com fundação, estrutura e acabamento independentes: você pode trocar o piso sem derrubar os pilares."
+  },
+  {
+    "id": "microsservicos",
+    "termo": "Microsserviços",
+    "resumo": "Serviços independentes comunicando-se por rede",
+    "tags": ["Arquitetura", "Distribuicao"],
+    "definicao": "Estilo arquitetural em que um sistema é dividido em pequenos serviços autônomos, cada um com seu ciclo de deploy e geralmente seu próprio banco, integrados via APIs ou filas.",
+    "analogia": "Em vez de uma única loja gigante que faz tudo, é como uma galeria de especialistas independentes trabalhando em conjunto."
+  },
+  {
+    "id": "status-codes-http",
+    "termo": "Códigos de status HTTP",
+    "resumo": "Números que resumem o resultado de uma resposta web",
+    "tags": ["HTTP", "Diagnostico"],
+    "definicao": "Códigos numéricos retornados pelo servidor agrupados por família: 2xx (sucesso), 3xx (redirecionamento), 4xx (erro do cliente, como 401 ou 404) e 5xx (falha interna do servidor).",
+    "analogia": "São como os sinais luminosos de um caixa: verde para aprovado, amarelo para redirecionar e vermelho para erro seu ou da máquina."
+  }
+]

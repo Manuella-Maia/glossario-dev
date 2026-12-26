@@ -1,0 +1,115 @@
+[
+  {
+    "id": "iaas",
+    "termo": "IaaS",
+    "resumo": "Aluguel de infraestrutura base na nuvem sob demanda",
+    "tags": ["Modelos de nuvem", "Infraestrutura"],
+    "definicao": "Sigla para Infrastructure as a Service; modelo em que o provedor entrega servidores virtuais, rede e armazenamento para você gerenciar o sistema operacional e as aplicações.",
+    "analogia": "É como alugar um terreno vazio com energia e água: você escolhe a planta e constrói a casa do seu jeito."
+  },
+  {
+    "id": "paas",
+    "termo": "PaaS",
+    "resumo": "Plataforma gerenciada para publicar código sem cuidar do SO",
+    "tags": ["Modelos de nuvem", "Plataforma"],
+    "definicao": "Sigla para Platform as a Service; modelo em que o provedor mantém sistema operacional, runtime (ambiente de execução) e escalonamento para você focar no código.",
+    "analogia": "É como alugar um apartamento pronto com encanamento e gás: você só leva os móveis e começa a morar."
+  },
+  {
+    "id": "saas",
+    "termo": "SaaS",
+    "resumo": "Software pronto acessado direto pelo navegador ou app",
+    "tags": ["Modelos de nuvem", "Aplicações"],
+    "definicao": "Sigla para Software as a Service; modelo em que aplicações completas rodam na nuvem e são usadas por assinatura, sem instalação local nem manutenção de servidores.",
+    "analogia": "É como assinar um serviço de streaming ou e-mail web: você usa na hora e não se preocupa com o prédio ou os cabos."
+  },
+  {
+    "id": "conteineres",
+    "termo": "Contêineres",
+    "resumo": "Pacotes isolados que rodam apps com suas dependências",
+    "tags": ["Isolamento", "Empacotamento"],
+    "definicao": "Unidades leves que agrupam código, bibliotecas e configurações compartilhando o kernel (núcleo) do sistema operacional hospedeiro, garantindo comportamento consistente entre ambientes.",
+    "analogia": "É como contêineres marítimos padronizados: qualquer navio ou guindaste transporta a carga sem desmontar o que há dentro."
+  },
+  {
+    "id": "maquinas-virtuais",
+    "termo": "Máquinas virtuais",
+    "resumo": "Computadores simulados por software sobre hardware físico",
+    "tags": ["Virtualização", "Compute"],
+    "definicao": "Ambiente computacional isolado que emula hardware e executa um sistema operacional completo sobre um servidor físico por meio de um hypervisor (camada de virtualização).",
+    "analogia": "É como dividir um galpão grande em salas fechadas, cada uma com sua própria porta e quadro de luz."
+  },
+  {
+    "id": "docker",
+    "termo": "Docker",
+    "resumo": "Plataforma popular para criar e executar contêineres",
+    "tags": ["Contêineres", "DevOps"],
+    "definicao": "Conjunto de ferramentas que automatiza a construção de imagens imutáveis e a execução de contêineres a partir de um arquivo de receitas.",
+    "analogia": "É como a prensa e o padrão de embalagem que transformam sua receita de software em uma caixa pronta para rodar em qualquer máquina.",
+    "exemplo": "FROM node:22-alpine\nWORKDIR /app\nCOPY . .\nCMD [\"node\", \"server.js\"]"
+  },
+  {
+    "id": "kubernetes",
+    "termo": "Kubernetes",
+    "resumo": "Orquestrador que agenda, escala e cura contêineres",
+    "tags": ["Orquestração", "Clusters"],
+    "definicao": "Sistema que gerencia grupos de servidores (clusters) para rodar contêineres em alta disponibilidade, substituindo instâncias com falha e ajustando réplicas conforme a demanda.",
+    "analogia": "É como o maestro e a torre de controle de um porto: decide onde cada contêiner atraca e redireciona se um cais fechar."
+  },
+  {
+    "id": "data-center",
+    "termo": "Data center",
+    "resumo": "Instalação física com servidores, energia e refrigeração",
+    "tags": ["Infraestrutura física", "Redes"],
+    "definicao": "Prédio ou complexo projetado para abrigar racks de servidores, armazenamento, links redundantes de internet, geradores e climatização contínua.",
+    "analogia": "É como um cofre-forte climatizado e vigiado 24 horas, só que feito para guardar computadores em vez de ouro."
+  },
+  {
+    "id": "regiao",
+    "termo": "Região",
+    "resumo": "Área geográfica com data centers isolados de um provedor",
+    "tags": ["Geografia", "Latência"],
+    "definicao": "Conjunto de zonas de disponibilidade próximas em uma localização geográfica específica, escolhido para reduzir latência (atraso de rede) e atender requisitos legais de residência de dados.",
+    "analogia": "É como escolher o estado ou país onde fica a filial mais perto dos seus clientes para a entrega chegar rápido."
+  },
+  {
+    "id": "aws-ec2",
+    "termo": "AWS EC2",
+    "resumo": "Serviço de máquinas virtuais elásticas na Amazon Web Services",
+    "tags": ["AWS", "Compute"],
+    "definicao": "Amazon Elastic Compute Cloud; oferece instâncias virtuais configuráveis em CPU, memória e armazenamento para hospedar APIs, workers e aplicações web.",
+    "analogia": "É como ligar ou desligar computadores sob demanda em um galpão da AWS pagando apenas pelo tempo em que ficam ativos."
+  },
+  {
+    "id": "aws-vpc",
+    "termo": "AWS VPC",
+    "resumo": "Rede privada isolada com sub-redes e tabelas de rotas",
+    "tags": ["AWS", "Rede"],
+    "definicao": "Virtual Private Cloud; permite criar uma rede lógica isolada na AWS com blocos CIDR (faixas de IP), sub-redes públicas/privadas, route tables e peering.",
+    "analogia": "É como o condomínio fechado da sua aplicação dentro da nuvem, com portões, ruas internas e regras de quem pode entrar."
+  },
+  {
+    "id": "aws-s3",
+    "termo": "AWS S3",
+    "resumo": "Armazenamento de objetos durável e escalável na AWS",
+    "tags": ["AWS", "Armazenamento"],
+    "definicao": "Amazon Simple Storage Service; guarda arquivos, backups, mídias e artefatos como objetos dentro de buckets (contêineres lógicos) com controle de acesso e versionamento.",
+    "analogia": "É como um depósito infinito de caixas etiquetadas onde cada arquivo tem um endereço próprio na web."
+  },
+  {
+    "id": "aws-iam",
+    "termo": "AWS IAM",
+    "resumo": "Controle de identidades, funções e permissões na AWS",
+    "tags": ["AWS", "Segurança"],
+    "definicao": "Identity and Access Management; gerencia usuários, grupos, roles (perfis temporários) e políticas de menor privilégio para definir quem acessa cada recurso da AWS.",
+    "analogia": "É como o sistema de chaves mestras e crachás temporários que impedem um estagiário ou serviço de apagar o banco inteiro."
+  },
+  {
+    "id": "nosql-nuvem",
+    "termo": "NoSQL na nuvem",
+    "resumo": "Bancos não relacionais gerenciados para alta escala e latência",
+    "tags": ["AWS", "Banco de dados"],
+    "definicao": "Bancos de dados gerenciados na nuvem — como Amazon DynamoDB — voltados a chaves-valor, documentos ou grafos, com escalabilidade horizontal sem exigir esquemas rígidos de tabelas.",
+    "analogia": "É como um arquivo de fichas rápidas por código de cliente, ideal para históricos e leituras instantâneas em grande volume."
+  }
+]

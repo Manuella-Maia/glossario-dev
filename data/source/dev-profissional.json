@@ -1,0 +1,102 @@
+[
+  {
+    "id": "git",
+    "termo": "Git",
+    "resumo": "Sistema distribuído para controlar versões de código",
+    "tags": ["Versionamento", "CLI"],
+    "definicao": "Ferramenta de controle de versão distribuído que registra o histórico de alterações em arquivos ao longo do tempo, permitindo voltar atrás ou comparar mudanças sem depender de um servidor central.",
+    "analogia": "É como um salvamento em camadas de um trabalho: cada marco fica registrado e você pode consultar ou recuperar versões anteriores.",
+    "exemplo": "git status\ngit add .\ngit commit -m \"feat: adiciona rota de login\""
+  },
+  {
+    "id": "github",
+    "termo": "GitHub",
+    "resumo": "Plataforma na nuvem para hospedar e revisar repositórios Git",
+    "tags": ["Colaboracao", "Git"],
+    "definicao": "Serviço web que hospeda repositórios Git remotos e adiciona ferramentas de colaboração em equipe, como revisão de código, issues (tarefas/bugs) e automações.",
+    "analogia": "É como a estante compartilhada e o quadro de avisos onde o time guarda os projetos e discute mudanças antes de aprovar."
+  },
+  {
+    "id": "commit",
+    "termo": "Commit",
+    "resumo": "Ponto salvo no histórico com um conjunto de alterações",
+    "tags": ["Git", "Historico"],
+    "definicao": "Snapshot (fotografia) confirmado de um conjunto de mudanças no repositório Git, acompanhado de autor, data e mensagem descritiva.",
+    "analogia": "É como fechar um lote de notas fiscais com carimbo e resumo do que foi feito naquele turno.",
+    "exemplo": "git commit -m \"fix: corrige validacao de CPF\""
+  },
+  {
+    "id": "branch",
+    "termo": "Branch",
+    "resumo": "Linha paralela de desenvolvimento isolada no Git",
+    "tags": ["Git", "Fluxo de trabalho"],
+    "definicao": "Ponteiro móvel para uma linha de commits que permite desenvolver funcionalidades ou correções sem interferir no código principal em produção.",
+    "analogia": "É como fazer um rascunho em outra folha para testar ideias antes de passar a limpo no caderno oficial.",
+    "exemplo": "git checkout -b feat/pagamento-pix"
+  },
+  {
+    "id": "merge",
+    "termo": "Merge",
+    "resumo": "Integração do histórico de uma branch em outra",
+    "tags": ["Git", "Integracao"],
+    "definicao": "Operação do Git que unifica alterações de duas branches, criando um commit de junção quando há divergências ou resolvendo conflitos quando a mesma linha foi editada.",
+    "analogia": "É como mesclar duas revisões de um mesmo documento em um texto final coerente.",
+    "exemplo": "git switch main\ngit merge feat/pagamento-pix"
+  },
+  {
+    "id": "pull-request",
+    "termo": "Pull request",
+    "resumo": "Proposta formal de merge com revisão de código",
+    "tags": ["Code review", "GitHub"],
+    "definicao": "Solicitação aberta em plataformas como o GitHub para integrar uma branch a outra, permitindo discussão, verificação automática de testes e aprovação de colegas antes do merge.",
+    "analogia": "É como pedir autorização de um editor com as marcações de revisão antes de publicar o capítulo na revista."
+  },
+  {
+    "id": "ci-cd",
+    "termo": "CI/CD",
+    "resumo": "Automação de testes, build e entrega contínua de software",
+    "tags": ["Automacao", "DevOps"],
+    "definicao": "Sigla para Integração Contínua e Entrega/Implantação Contínua; pipelines (fluxos automatizados) que compilam, testam e publicam mudanças automaticamente a cada envio de código.",
+    "analogia": "É como a esteira automática de uma fábrica que confere peças, testa o encaixe e embala o produto sem depender de conferência manual."
+  },
+  {
+    "id": "deploy",
+    "termo": "Deploy",
+    "resumo": "Publicação de uma versão do software em um ambiente",
+    "tags": ["Entrega", "Producao"],
+    "definicao": "Processo de disponibilizar uma nova versão de aplicação ou serviço em servidores, contêineres ou nuvem para que usuários ou sistemas passem a utilizá-la.",
+    "analogia": "É como trocar o cartaz e o cardápio na vitrine de uma loja para lançar a coleção nova ao público."
+  },
+  {
+    "id": "debug",
+    "termo": "Debug",
+    "resumo": "Investigação sistemática para achar e corrigir defeitos",
+    "tags": ["Diagnostico", "Qualidade"],
+    "definicao": "Prática de reproduzir, isolar e analisar o estado de um programa — usando logs, breakpoints (pausas na execução) ou testes — para identificar a causa raiz de um bug.",
+    "analogia": "É como seguir o rastro de um vazamento hidráulico até encontrar a junta frouxa, em vez de só enxugar a poça."
+  },
+  {
+    "id": "teste-unitario",
+    "termo": "Teste unitário",
+    "resumo": "Verificação automatizada de uma pequena parte isolada",
+    "tags": ["Testes", "Qualidade"],
+    "definicao": "Código automatizado que valida o comportamento de uma função, método ou classe isoladamente, simulando dependências externas para detectar regressões rápido.",
+    "analogia": "É como testar a calculadora de troco numa bancada antes de colocar o caixa para atender fila."
+  },
+  {
+    "id": "scrum",
+    "termo": "Scrum",
+    "resumo": "Framework ágil para organizar entregas iterativas em times",
+    "tags": ["Agilidade", "Gestao"],
+    "definicao": "Estrutura de trabalho ágil que organiza o desenvolvimento em ciclos curtos, papéis claros e cerimônias de inspeção e adaptação para entregar valor incremental.",
+    "analogia": "É como o ritmo de treino e revisão de jogadas de um time esportivo entre cada partida."
+  },
+  {
+    "id": "sprint",
+    "termo": "Sprint",
+    "resumo": "Ciclo curto e fixo para concluir um conjunto de tarefas",
+    "tags": ["Scrum", "Planejamento"],
+    "definicao": "Período fixo — em geral de uma a quatro semanas — dentro do Scrum em que a equipe planeja, executa e revisa um incremento utilizável do produto.",
+    "analogia": "É como uma etapa de obra com meta fechada: ao fim do prazo, há algo pronto para vistoria."
+  }
+]

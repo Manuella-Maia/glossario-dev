@@ -1,0 +1,14 @@
+[
+  { "id": "fundamentos", "nome": "Fundamentos", "icone": "bi-braces", "cor": "#2563eb", "descricao": "Base lógica, tipos de dados e controle de fluxo.", "conceitos": ["Algoritmo", "Variáveis", "Loops", "Funções"] },
+  { "id": "poo", "nome": "Orientação a Objetos", "icone": "bi-boxes", "cor": "#7c3aed", "descricao": "Modelagem com objetos e os 4 pilares.", "conceitos": ["Classes", "Herança", "Polimorfismo"] },
+  { "id": "estruturas-dados", "nome": "Estruturas de Dados", "icone": "bi-diagram-3", "cor": "#a21caf", "descricao": "Formas de organizar e guardar dados.", "conceitos": ["Listas", "Filas", "Pilhas", "Árvores", "HashMap"] },
+  { "id": "algoritmos", "nome": "Algoritmos", "icone": "bi-shuffle", "cor": "#c2410c", "descricao": "Busca, ordenação, recursão e complexidade.", "conceitos": ["Busca", "Ordenação", "Recursão", "Big O"] },
+  { "id": "redes", "nome": "Redes de Computadores", "icone": "bi-router", "cor": "#475569", "descricao": "Como os computadores se comunicam.", "conceitos": ["OSI", "TCP/IP", "IP", "DNS"] },
+  { "id": "dev-web", "nome": "Desenvolvimento Web", "icone": "bi-globe", "cor": "#047857", "descricao": "Estrutura, estilo e funcionamento de sites.", "conceitos": ["HTML", "CSS", "JavaScript", "DNS"] },
+  { "id": "backend", "nome": "Back-End & APIs", "icone": "bi-hdd-stack", "cor": "#0369a1", "descricao": "Servidores, rotas e troca de dados.", "conceitos": ["API REST", "JSON", "HTTP"] },
+  { "id": "banco-dados", "nome": "Bancos de Dados", "icone": "bi-database", "cor": "#b45309", "descricao": "Tabelas, relacionamentos e consultas.", "conceitos": ["SQL", "CRUD", "Chaves"] },
+  { "id": "linguagens", "nome": "Linguagens & Stacks", "icone": "bi-code-slash", "cor": "#0f766e", "descricao": "Tecnologias usadas no mercado.", "conceitos": ["Java", "C#", "Python", "Node.js", "PHP"] },
+  { "id": "dev-profissional", "nome": "Métodos Ágeis & Git", "icone": "bi-people", "cor": "#4338ca", "descricao": "Trabalho em equipe e versionamento.", "conceitos": ["Git", "CI/CD", "Scrum"] },
+  { "id": "seguranca", "nome": "Segurança da Informação", "icone": "bi-shield", "cor": "#be123c", "descricao": "Proteção de sistemas e de dados.", "conceitos": ["Criptografia", "XSS", "LGPD"] },
+  { "id": "nuvem", "nome": "Cloud Computing", "icone": "bi-cloud", "cor": "#0e7490", "descricao": "Serviços e infraestrutura na nuvem.", "conceitos": ["SaaS", "Docker", "Kubernetes"] }
+]

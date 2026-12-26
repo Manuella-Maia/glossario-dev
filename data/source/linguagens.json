@@ -1,0 +1,47 @@
+[
+  {
+    "id": "java-e-spring",
+    "termo": "Java e Spring",
+    "resumo": "Linguagem corporativa e ecossistema para sistemas robustos",
+    "tags": ["Java", "Spring", "Backend"],
+    "definicao": "Java é uma linguagem de programação tipada e compilada para bytecode, muito usada em sistemas corporativos; Spring é o framework mais popular do ecossistema para criar APIs e aplicações web com rapidez.",
+    "analogia": "É como construir um prédio com concreto armado (Java) usando estruturas pré-fabricadas e guias de segurança (Spring).",
+    "exemplo": "@RestController\npublic class OlaController {\n  @GetMapping(\"/ola\")\n  public String ola() { return \"Olá\"; }\n}"
+  },
+  {
+    "id": "csharp-e-dotnet",
+    "termo": "C# e .NET",
+    "resumo": "Linguagem da Microsoft e plataforma multiplataforma de apps",
+    "tags": ["C#", ".NET", "Backend"],
+    "definicao": "C# é uma linguagem moderna e orientada a objetos criada pela Microsoft; .NET é a plataforma e conjunto de bibliotecas que permite rodar aplicações web, desktop, móveis e jogos.",
+    "analogia": "É como ter uma caixa de ferramentas padronizada onde a chave inglesa (C#) encaixa em todas as máquinas da oficina (.NET).",
+    "exemplo": "var builder = WebApplication.CreateBuilder(args);\nvar app = builder.Build();\napp.MapGet(\"/ola\", () => \"Olá\");\napp.Run();"
+  },
+  {
+    "id": "python-e-django",
+    "termo": "Python e Django",
+    "resumo": "Linguagem de sintaxe simples com framework web completo",
+    "tags": ["Python", "Django", "Full-stack"],
+    "definicao": "Python é uma linguagem interpretada de sintaxe legível, muito usada em web, automação e dados; Django é um framework web completo que já traz autenticação, ORM (mapeamento objeto-relacional) e painel administrativo.",
+    "analogia": "É como montar uma casa modular em que o encanamento, a fiação e a cozinha já vêm prontos para você focar no layout.",
+    "exemplo": "from django.http import HttpResponse\n\ndef ola(request):\n    return HttpResponse(\"Olá\")"
+  },
+  {
+    "id": "nodejs-e-npm",
+    "termo": "Node.js e NPM",
+    "resumo": "JavaScript no servidor e gerenciador de pacotes",
+    "tags": ["Node.js", "NPM", "JavaScript"],
+    "definicao": "Node.js é um ambiente de execução que permite rodar JavaScript fora do navegador, geralmente em servidores; NPM é o gerenciador de pacotes padrão para instalar e compartilhar bibliotecas.",
+    "analogia": "É como tirar o motor de um carro de corrida (JavaScript) para usar em barcos e geradores (Node.js), com um mercado de peças (NPM).",
+    "exemplo": "import http from \"node:http\";\nconst server = http.createServer((req, res) => res.end(\"Olá\"));\nserver.listen(3000);"
+  },
+  {
+    "id": "php-e-laravel",
+    "termo": "PHP e Laravel",
+    "resumo": "Linguagem clássica da web com framework expressivo",
+    "tags": ["PHP", "Laravel", "Web"],
+    "definicao": "PHP é uma linguagem de script amplamente adotada no desenvolvimento web do lado do servidor; Laravel é um framework moderno que organiza rotas, bancos de dados, filas e segurança.",
+    "analogia": "É como cozinhar com um fogão tradicional muito conhecido (PHP) acompanhado de um livro de receitas e atalhos profissionais (Laravel).",
+    "exemplo": "Route::get('/ola', function () {\n    return 'Olá';\n});"
+  }
+]

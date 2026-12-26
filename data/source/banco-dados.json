@@ -1,0 +1,112 @@
+[
+  {
+    "id": "sgbd",
+    "termo": "SGBD",
+    "resumo": "Software que gerencia, consulta e protege bancos de dados",
+    "tags": ["SGBD", "Gerenciamento"],
+    "definicao": "Sigla para Sistema de Gerenciamento de Banco de Dados; é o software responsável por criar, organizar, consultar e proteger dados armazenados, como PostgreSQL ou MySQL.",
+    "analogia": "É como o bibliotecário e o sistema de catálogo de uma biblioteca: você não mexe nas prateleiras sozinho, pede o que precisa e ele entrega com segurança."
+  },
+  {
+    "id": "tabela",
+    "termo": "Tabela",
+    "resumo": "Estrutura em linhas e colunas para organizar registros",
+    "tags": ["Estrutura", "Relacional"],
+    "definicao": "Estrutura de um banco de dados relacional que organiza informações em linhas (registros) e colunas (campos com tipos definidos).",
+    "analogia": "É como uma planilha de Excel, onde cada linha é uma pessoa e cada coluna é um dado, como nome ou e-mail."
+  },
+  {
+    "id": "chave-primaria",
+    "termo": "Chave primária",
+    "resumo": "Identificador único e obrigatório de cada linha",
+    "tags": ["Chaves", "Integridade"],
+    "definicao": "Coluna ou conjunto de colunas que identifica de forma única cada linha de uma tabela, sem permitir valores repetidos nem vazios.",
+    "analogia": "É como o CPF ou a matrícula escolar: dois alunos podem ter o mesmo nome, mas o número identifica cada um sem confusão.",
+    "exemplo": "CREATE TABLE alunos (\n  id INT PRIMARY KEY,\n  nome VARCHAR(100)\n);"
+  },
+  {
+    "id": "chave-estrangeira",
+    "termo": "Chave estrangeira",
+    "resumo": "Referência que liga uma tabela à chave primária de outra",
+    "tags": ["Chaves", "Relacionamento"],
+    "definicao": "Coluna de uma tabela que aponta para a chave primária de outra tabela, criando um relacionamento e garantindo que o registro referenciado exista.",
+    "analogia": "É como o número do pedido anotado na nota de entrega para ligar a entrega ao pedido original.",
+    "exemplo": "CREATE TABLE pedidos (\n  id INT PRIMARY KEY,\n  aluno_id INT REFERENCES alunos(id)\n);"
+  },
+  {
+    "id": "crud",
+    "termo": "CRUD",
+    "resumo": "Quatro operações básicas de leitura e escrita de dados",
+    "tags": ["Operações", "Persistência"],
+    "definicao": "Acrônimo para as quatro operações básicas de persistência de dados: criar (Create), ler (Read), atualizar (Update) e apagar (Delete).",
+    "analogia": "São as ações que você faz na agenda do celular: adicionar um contato, consultar, editar o telefone ou excluir."
+  },
+  {
+    "id": "sql",
+    "termo": "SQL",
+    "resumo": "Linguagem padrão para definir e consultar bancos relacionais",
+    "tags": ["Linguagem", "Consultas"],
+    "definicao": "Sigla para Structured Query Language; é a linguagem padrão usada para definir estruturas e consultar ou modificar dados em bancos de dados relacionais.",
+    "analogia": "É como o idioma dos pedidos em um restaurante: você descreve o que quer e a cozinha prepara.",
+    "exemplo": "SELECT nome, email\nFROM usuarios\nWHERE ativo = true;"
+  },
+  {
+    "id": "indice",
+    "termo": "Índice",
+    "resumo": "Estrutura auxiliar que acelera buscas em colunas",
+    "tags": ["Performance", "Consultas"],
+    "definicao": "Estrutura auxiliar criada em uma ou mais colunas para acelerar buscas e ordenações, em troca de ocupar espaço extra e deixar escritas um pouco mais lentas.",
+    "analogia": "É como o índice remissivo no fim de um livro: em vez de folhear tudo, você vai direto na página certa.",
+    "exemplo": "CREATE INDEX idx_usuarios_email\nON usuarios (email);"
+  },
+  {
+    "id": "backup",
+    "termo": "Backup",
+    "resumo": "Cópia de segurança para restaurar dados após falhas",
+    "tags": ["Segurança", "Recuperação"],
+    "definicao": "Cópia de segurança dos dados e estruturas do banco feita periodicamente para permitir a restauração em caso de falha, exclusão acidental ou ataque.",
+    "analogia": "É como tirar foto de um documento importante e guardar na nuvem caso o original rasgue ou se perca."
+  },
+  {
+    "id": "banco-relacional",
+    "termo": "Banco de dados relacional",
+    "resumo": "Modelo baseado em tabelas interligadas por regras",
+    "tags": ["Relacional", "Modelagem"],
+    "definicao": "Modelo de banco que organiza dados em tabelas interligadas por chaves, mantendo consistência por meio de regras e esquemas rígidos.",
+    "analogia": "É como um fichário de empresa dividido em pastas de clientes, notas e produtos conectadas por códigos."
+  },
+  {
+    "id": "banco-nao-relacional",
+    "termo": "Banco de dados não relacional (NoSQL)",
+    "resumo": "Armazenamento flexível sem esquema rígido de tabelas",
+    "tags": ["NoSQL", "Modelagem"],
+    "definicao": "Categoria de bancos que armazena dados em formatos flexíveis, como documentos JSON, chave-valor ou grafos, sem exigir tabelas fixas como no modelo relacional.",
+    "analogia": "É como guardar recibos e anotações em envelopes variados conforme o caso, em vez de forçar tudo no mesmo formulário."
+  },
+  {
+    "id": "transacao",
+    "termo": "Transação",
+    "resumo": "Conjunto indivisível de operações com tudo ou nada",
+    "tags": ["Integridade", "Operações"],
+    "definicao": "Conjunto de operações tratadas como uma unidade indivisível: ou todas são concluídas com sucesso, ou nenhuma é aplicada para não deixar o banco inconsistente.",
+    "analogia": "É como uma transferência PIX: o dinheiro só deve sair da sua conta se puder entrar na conta de destino.",
+    "exemplo": "BEGIN;\nUPDATE contas SET saldo = saldo - 100 WHERE id = 1;\nUPDATE contas SET saldo = saldo + 100 WHERE id = 2;\nCOMMIT;"
+  },
+  {
+    "id": "normalizacao",
+    "termo": "Normalização",
+    "resumo": "Organização de tabelas para reduzir duplicidade de dados",
+    "tags": ["Modelagem", "Integridade"],
+    "definicao": "Processo de organizar tabelas e colunas para reduzir duplicidade de dados e evitar anomalias ao inserir, atualizar ou apagar registros.",
+    "analogia": "É como parar de copiar o endereço do cliente em toda nota fiscal e manter o endereço em um cadastro único."
+  },
+  {
+    "id": "join",
+    "termo": "JOIN",
+    "resumo": "Combinação de linhas de duas ou mais tabelas em SQL",
+    "tags": ["Consultas", "Relacionamento"],
+    "definicao": "Operação do SQL que combina linhas de duas ou mais tabelas com base em colunas relacionadas, geralmente chaves primárias e estrangeiras.",
+    "analogia": "É como cruzar a lista de alunos com a lista de notas usando a matrícula para montar o boletim completo.",
+    "exemplo": "SELECT a.nome, m.curso\nFROM alunos a\nJOIN matriculas m ON m.aluno_id = a.id;"
+  }
+]
