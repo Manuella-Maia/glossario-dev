@@ -33,7 +33,9 @@ export function cardTermo(item: Termo, numero: number): string {
   }
 
   if (item.imagem) {
-    html += `<img src="${escapar(item.imagem)}" alt="${escapar(item.termo)}" class="img-fluid rounded mt-3" loading="lazy">`;
+    html += `<button type="button" class="ampliar mt-3" aria-label="Ampliar imagem de ${escapar(item.termo)}">
+      <img src="${escapar(item.imagem)}" alt="${escapar(item.termo)}" class="img-fluid rounded" loading="lazy">
+    </button>`;
   }
 
   return html + '</article>';

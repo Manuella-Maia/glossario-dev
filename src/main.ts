@@ -28,3 +28,20 @@ function navegar() {
 
 window.addEventListener('hashchange', navegar);
 navegar();
+
+const zoom = document.querySelector('#zoom') as HTMLDialogElement;
+const zoomImg = document.querySelector('#zoom-img') as HTMLImageElement;
+
+document.addEventListener('click', function (evento) {
+  const alvo = evento.target as HTMLElement;
+  const botao = alvo.closest('.ampliar');
+
+  if (botao) {
+    const imagem = botao.querySelector('img') as HTMLImageElement;
+    zoomImg.src = imagem.src;
+    zoomImg.alt = imagem.alt;
+    zoom.showModal();
+  } else if (alvo === zoom) {
+    zoom.close(); // clique fora da imagem
+  }
+});
