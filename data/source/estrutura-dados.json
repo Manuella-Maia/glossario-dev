@@ -18,13 +18,29 @@
     "termo": "Array",
     "tags": ["Listas"],
     "definicao": "Um array é uma lista ordenada de dados — cada valor é acessado na mesma ordem em que foi inserido (a menos que passe por uma função que altere essa ordem).",
+    "imagem": "/img/estruturaDados/estrutura-dados-array.png",
     "exemplo": "const frutas = ['uva', 'pera'];\n//             índice 0  índice 1\n\nconsole.log(frutas[1]); // pera (acesso direto)\nfrutas.unshift('kiwi'); // no início: empurra os outros"
+  },
+  {
+    "id": "ponteiro",
+    "termo": "Ponteiro (referência)",
+    "tags": ["Conceitos"],
+    "definicao": "Referência que indica onde está outro dado. Na lista encadeada, o ponteiro next indica qual é o próximo objeto da lista. Em JavaScript não se manipula o endereço de memória: a variável guarda uma referência ao objeto.",
+    "exemplo": "const ana = { nome: 'Ana' };\nconst outra = ana; // aponta para o mesmo objeto\n\noutra.nome = 'Bia';\nconsole.log(ana.nome); // Bia"
+  },
+  {
+    "id": "no-lista",
+    "termo": "Nó (lista encadeada)",
+    "tags": ["Listas", "Node"],
+    "definicao": "A unidade básica da lista encadeada é o Nó. Um Nó é um objeto que guarda: element — o valor armazenado, next — uma referência (ponteiro) que indica qual é o próximo objeto da lista.",
+    "exemplo": "class Node {\n  constructor(element) {\n    this.element = element; // valor\n    this.next = null;       // próximo nó\n  }\n}\n\nconst head = new Node('Carlos');\nhead.next = new Node('Roberto');"
   },
   {
     "id": "lista-encadeada",
     "termo": "Lista encadeada",
     "tags": ["Listas"],
     "definicao": "A lista encadeada resolve o problema do array quando você precisa adicionar ou remover um item sem deslocar todos os outros. Ela parte do princípio que os dados não estão juntos — eles podem estar em qualquer lugar da memória.",
+    "imagem": "/img/estruturaDados/estrutura-dados-linked-list.png",
     "exemplo": "// cada nó guarda o valor e aponta para o próximo\nconst roberto = { element: 'Roberto', next: null };\nconst carlos = { element: 'Carlos', next: roberto };\n\n// inserir Ana entre os dois: só muda os ponteiros\nconst ana = { element: 'Ana', next: roberto };\ncarlos.next = ana;"
   },
   {
@@ -32,6 +48,7 @@
     "termo": "Lista duplamente encadeada",
     "tags": ["Listas"],
     "definicao": "Parte do mesmo princípio da lista simplesmente encadeada, porém cada Nó possui três atributos: element — o valor armazenado, next — referência para o próximo nó, prev — referência para o nó anterior.",
+    "imagem": "/img/estruturaDados/estrutura-dados-duble-linked-list.png",
     "exemplo": "const a = { element: 'A', next: null, prev: null };\nconst b = { element: 'B', next: null, prev: null };\n\na.next = b; // ida\nb.prev = a; // volta\n\nconsole.log(b.prev.element); // A"
   },
   {
@@ -60,6 +77,7 @@
     "termo": "Pilha",
     "tags": ["Filas e pilhas"],
     "definicao": "A pilha é uma estrutura de dados de comportamento restrito — o último elemento a entrar é o primeiro a sair (LIFO). O que varia não é a estrutura em si, mas a implementação interna. Os métodos (push, pop, peek, isEmpty) são sempre os mesmos independente da implementação.",
+    "imagem": "/img/estruturaDados/estrutura-dados-pilha.png",
     "exemplo": "const pilha = [];\npilha.push('página 1');\npilha.push('página 2');\n\nconsole.log(pilha[pilha.length - 1]); // peek: página 2\npilha.pop();                          // voltar\nconsole.log(pilha.length === 0);      // isEmpty: false"
   },
   {
@@ -67,6 +85,7 @@
     "termo": "LIFO",
     "tags": ["Filas e pilhas"],
     "definicao": "Estrutura LIFO — o último a entrar é o primeiro a sair. O que varia entre as implementações é a estrutura interna de armazenamento, não o comportamento.",
+    "imagem": "/img/estruturaDados/estrutura-dados-pilha-principios.png",
     "exemplo": "const acoes = ['digitar', 'apagar'];\n\n// Ctrl+Z desfaz a última ação\nconsole.log(acoes.pop()); // apagar"
   },
   {
@@ -112,10 +131,18 @@
     "exemplo": "// 'ab' e 'ba' têm as mesmas letras, logo a mesma soma\n// as duas vão para o índice 5\nconst tabela = [];\ntabela[5] = [['ab', 1]];\ntabela[5].push(['ba', 2]); // guarda os dois pares"
   },
   {
+    "id": "no-arvore",
+    "termo": "Nó (árvore binária)",
+    "tags": ["Árvores", "Node"],
+    "definicao": "Unidade básica da árvore. Guarda o element (valor) e duas referências: left, para o filho esquerdo, e right, para o filho direito. O nó do topo é a raiz, e um nó sem filhos é chamado de folha.",
+    "exemplo": "class Node {\n  constructor(element) {\n    this.element = element; // valor\n    this.left = null;       // filho esquerdo\n    this.right = null;      // filho direito\n  }\n}\n\nconst raiz = new Node(10);\nraiz.left = new Node(5);\nraiz.right = new Node(15);"
+  },
+  {
     "id": "arvore",
     "termo": "Árvore",
     "tags": ["Árvores"],
     "definicao": "Estrutura hierárquica de nós, com um nó raiz e nós filhos.",
+    "imagem": "/img/estruturaDados/estrutura-dados-arvore.png",
     "exemplo": "const pasta = {\n  nome: 'projeto', // raiz\n  filhos: [\n    { nome: 'src', filhos: [] },\n    { nome: 'tests', filhos: [] }\n  ]\n};"
   },
   {
@@ -123,6 +150,7 @@
     "termo": "Árvore binária",
     "tags": ["Árvores"],
     "definicao": "Árvore em que cada nó tem no máximo dois filhos: o esquerdo e o direito.",
+    "imagem": "/img/estruturaDados/estrutura-dados-arvore-com-dados.png",
     "exemplo": "const raiz = {\n  element: 'A',\n  left: { element: 'B', left: null, right: null },\n  right: { element: 'C', left: null, right: null }\n};"
   },
   {
@@ -130,6 +158,7 @@
     "termo": "Árvore binária de busca (BST)",
     "tags": ["Árvores"],
     "definicao": "Estrutura hierárquica onde cada nó pode ter até dois filhos (esquerdo e direito). Elementos menores que o nó pai ficam à esquerda, maiores à direita — o que permite busca em O(log n) quando a árvore está balanceada.",
+    "imagem": "/img/estruturaDados/estrutura-dados-arvore-com-dados.png",
     "exemplo": "function buscar(no, valor) {\n  if (no === null) return false;\n  if (valor === no.element) return true;\n  if (valor < no.element) return buscar(no.left, valor);\n  return buscar(no.right, valor);\n}"
   }
 ]
