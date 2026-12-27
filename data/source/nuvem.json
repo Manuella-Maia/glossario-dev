@@ -111,5 +111,72 @@
     "tags": ["AWS", "Banco de dados"],
     "definicao": "Bancos de dados gerenciados na nuvem — como Amazon DynamoDB — voltados a chaves-valor, documentos ou grafos, com escalabilidade horizontal sem exigir esquemas rígidos de tabelas.",
     "analogia": "É como um arquivo de fichas rápidas por código de cliente, ideal para históricos e leituras instantâneas em grande volume."
+  },
+    {
+    "id": "aws-dynamodb",
+    "termo": "AWS DynamoDB",
+    "resumo": "Banco NoSQL gerenciado de chave-valor e documentos na AWS",
+    "tags": ["AWS", "Banco de dados"],
+    "definicao": "Amazon DynamoDB; banco não relacional em que a AWS cuida dos servidores e da escala. Só a chave primária é obrigatória, e os demais atributos podem variar de item para item.",
+    "analogia": "É como um fichário em que toda ficha tem um código de identificação, mas cada uma pode trazer informações diferentes."
+  },
+  {
+    "id": "chave-de-particao",
+    "termo": "Chave de partição",
+    "resumo": "Atributo que define onde o item é armazenado",
+    "tags": ["DynamoDB", "Modelagem"],
+    "definicao": "Partition key; parte obrigatória da chave primária. O DynamoDB usa o valor dela para distribuir os itens entre partições. Sem chave de classificação, o valor precisa ser único.",
+    "analogia": "É como a gaveta do arquivo: sabendo o nome dela, você vai direto ao lugar certo.",
+    "exemplo": "userId = \"teste-nosql-02\""
+  },
+  {
+    "id": "chave-de-classificacao",
+    "termo": "Chave de classificação",
+    "resumo": "Segunda parte da chave, que ordena itens da mesma partição",
+    "tags": ["DynamoDB", "Modelagem"],
+    "definicao": "Sort key; parte opcional da chave primária. Permite vários itens com a mesma chave de partição, ordenados e filtráveis por intervalo. A combinação das duas chaves é única.",
+    "analogia": "É como as pastas organizadas por data dentro de uma mesma gaveta.",
+    "exemplo": "lastDateWatched = 1740086450"
+  },
+  {
+    "id": "query",
+    "termo": "Query",
+    "resumo": "Busca direcionada pela chave de partição",
+    "tags": ["DynamoDB", "Consultas"],
+    "definicao": "Operação que exige o valor da chave de partição, da tabela ou de um índice, e pode refinar o resultado pela chave de classificação.",
+    "analogia": "É como abrir apenas a gaveta certa em vez de revirar o arquivo inteiro."
+  },
+  {
+    "id": "scan",
+    "termo": "Scan",
+    "resumo": "Leitura de todos os itens da tabela ou do índice",
+    "tags": ["DynamoDB", "Consultas"],
+    "definicao": "Operação que percorre tudo. Os filtros são aplicados depois da leitura, por isso não reduzem a capacidade consumida e o custo cresce com o volume.",
+    "analogia": "É como abrir todas as gavetas, ficha por ficha, para achar o que procura."
+  },
+  {
+    "id": "gsi",
+    "termo": "Índice secundário global (GSI)",
+    "resumo": "Índice que permite consultar por outras chaves",
+    "tags": ["DynamoDB", "Índices"],
+    "definicao": "Global Secondary Index; estrutura com chaves próprias, atualizada a partir da tabela de forma assíncrona. Itens sem o atributo usado como chave do índice não aparecem nele.",
+    "analogia": "É como o índice no fim de um livro: organiza o mesmo conteúdo por outro critério.",
+    "exemplo": "GSI com chave de partição videoId: quem assistiu a este vídeo?"
+  },
+  {
+    "id": "projecao",
+    "termo": "Projeção",
+    "resumo": "Escolha dos atributos copiados para o índice",
+    "tags": ["DynamoDB", "Índices"],
+    "definicao": "Define o que o índice guarda: KEYS_ONLY (só chaves), INCLUDE (chaves e atributos escolhidos) ou ALL (tudo). Mais atributos aumentam o custo de armazenamento e escrita.",
+    "analogia": "É como decidir o que anotar no índice: só o número da página ou também um resumo."
+  },
+  {
+    "id": "persistencia-poliglota",
+    "termo": "Persistência poliglota",
+    "resumo": "Uso de bancos diferentes conforme cada necessidade",
+    "tags": ["Arquitetura", "Banco de dados"],
+    "definicao": "Estratégia de combinar tecnologias de armazenamento, como um banco relacional para pagamentos e um NoSQL para histórico de navegação, dando a cada uma um papel claro.",
+    "analogia": "É como usar geladeira e despensa: cada alimento vai para onde se conserva melhor."
   }
 ]
