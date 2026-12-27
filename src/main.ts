@@ -5,6 +5,7 @@ import { mostrarCategoria } from './pages/categoria';
 import { mostrarHome } from './pages/home';
 import { mostrarSobre } from './pages/sobre';
 import { categorias } from './services/dados';
+import { fundoLetras } from './components/fundoLetras';
 
 const app = document.querySelector('#app') as HTMLElement;
 
@@ -45,3 +46,5 @@ document.addEventListener('click', function (evento) {
     zoom.close(); // clique fora da imagem
   }
 });
+
+fundoLetras();
