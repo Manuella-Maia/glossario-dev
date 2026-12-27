@@ -10,6 +10,10 @@ const app = document.querySelector('#app') as HTMLElement;
 
 function navegar() {
   window.scrollTo(0, 0);
+  
+  // marca as páginas que não são a inicial
+  const paginaInicial = location.hash === '' || location.hash === '#/';
+  document.body.classList.toggle('interna', !paginaInicial);
 
   if (location.hash === '#/sobre') {
     mostrarSobre(app);

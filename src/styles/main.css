@@ -137,3 +137,17 @@ body {
   max-height: 80vh;
   margin: 0 auto;
 }
+
+/* fundo com o mascote, apenas em telas largas */
+@media (min-width: 1200px) {
+  body {
+    background: #f5f8fd url('/img/mascote-fundo.png') center top / cover no-repeat fixed;
+  }
+
+  /* nas páginas internas, uma camada clara cobre a imagem */
+  body.interna {
+    background-image:
+      linear-gradient(rgba(245, 248, 253, .8), rgba(245, 248, 253, .8)),
+      url('/img/mascote-fundo.png');
+  }
+}
