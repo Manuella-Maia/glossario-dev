@@ -20,11 +20,12 @@
   {
     "id": "busca-em-largura-bfs",
     "termo": "Busca em largura (BFS)",
-    "resumo": "Exploração de grafos ou árvores camada por camada",
-    "tags": ["Busca", "Grafos"],
-    "definicao": "Algoritmo de travessia que visita todos os vizinhos diretos de um nó antes de avançar para o próximo nível de profundidade. Costuma usar uma fila (FIFO — primeiro a entrar, primeiro a sair) para controlar a ordem de visita. Em grafos sem peso nas arestas, encontra o caminho mais curto em número de passos.",
-    "analogia": "Propagar um aviso em uma rede de contatos: primeiro avisa amigos diretos, depois os amigos deles.",
-    "exemplo": "function bfs(grafo, inicio) {\n  const fila = [inicio], visitados = new Set([inicio]);\n  while (fila.length) {\n    const atual = fila.shift();\n    for (const v of grafo[atual] || []) if (!visitados.has(v)) { visitados.add(v); fila.push(v); }\n  }\n}"
+    "resumo": "Exploração de árvores e grafos camada por camada",
+    "tags": ["Busca", "Árvores", "Grafos"],
+    "definicao": "É um algoritmo de busca e percurso que determina uma estratégia para a visitação de nós ou vértices em estruturas de dados, como árvores e grafos. Seu funcionamento consiste em visitar os elementos por níveis, utilizando uma fila (FIFO) para armazenar os nós filhos ou vizinhos ainda não visitados, que serão explorados posteriormente, até que não existam mais elementos a percorrer.",
+    "imagem": "/img/algoritmos/algoritmo-BFS.png",
+    "analogia": "Propagar um aviso em uma rede de contatos: primeiro avisa os amigos diretos, depois os amigos deles, controlando quem já foi avisado para não repetir.",
+    "exemplo": "class BuscaBFS {\n  buscarEmLargura(node: INode): string {\n    let out = \"\";\n    const fila = new Queue();\n    fila.enqueue(node);\n    while (!fila.isEmpty()) {\n      const atual = fila.dequeue();\n      if (!atual) continue;\n      out += `${atual.element}, `;\n      if (atual.left) fila.enqueue(atual.left);\n      if (atual.right) fila.enqueue(atual.right);\n    }\n    return out;\n  }\n}"
   },
   {
     "id": "busca-em-profundidade-dfs",
@@ -32,6 +33,7 @@
     "resumo": "Exploração de um caminho até o fim antes de recuar",
     "tags": ["Busca", "Grafos"],
     "definicao": "É um algoritmo de busca e percurso que define uma estratégia de visitação de nós ou vértices em estruturas de dados como árvores e grafos. Seu funcionamento consiste em explorar um caminho o mais profundamente possível, visitando os nós sucessivos até encontrar um nó sem vizinhos ainda não visitados. Ao atingir esse limite, retorna aos nós anteriores para continuar explorando os caminhos restantes. Pode ser implementado utilizando recursão ou uma pilha.",
+    "imagem": "/img/algoritmos/algoritmo-DFS.png",
     "analogia": "Explorar um labirinto seguindo um corredor até encontrar um beco sem saída e, então, voltar à última bifurcação para explorar os caminhos restantes.",
     "exemplo": "preOrder(node: INode): string {\n    // * Percorrer raiz -> esquerda -> direita\n\n    if (node === null || node === undefined) {\n        // * Caso o nó seja nulo, não há elementos para visitar\n        // ! Encerra a chamada recursiva atual\n        return \"\";\n    }\n\n    let resultado = \"\";\n\n    // * Visita a raiz, registrando seu elemento\n    resultado += `${node.element}, `;\n\n    if (node.left) {\n        // * Explora a subárvore esquerda\n        // ! Avança recursivamente até o último nó disponível\n        resultado += this.preOrder(node.left);\n    }\n\n    if (node.right) {\n        // * Após retornar da esquerda, explora a subárvore direita\n        // ! Continua a exploração em profundidade\n        resultado += this.preOrder(node.right);\n    }\n\n    // * Retorna os elementos percorridos\n    return resultado;\n}"
   },
