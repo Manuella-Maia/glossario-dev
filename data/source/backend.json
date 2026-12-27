@@ -62,6 +62,7 @@
     "resumo": "Separação em rotas, controllers, services e repositórios",
     "tags": ["Arquitetura", "Organizacao"],
     "definicao": "Divisão lógica do servidor em que rotas recebem HTTP, controllers adaptam entrada e saída, services concentram regras de negócio e repositórios isolam consultas ao banco.",
+    "imagem": "/img/backend/arquiteturaMvc.png",
     "analogia": "É como uma linha de montagem dividida entre recepção, supervisão de regras e almoxarifado, evitando que tudo vire uma bagunça."
   },
   {
